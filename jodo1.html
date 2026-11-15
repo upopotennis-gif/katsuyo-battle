@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活用バトル 助動詞編</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* 教室のスクリーンに映す1枚もの。上に回戦の札、中央にお題を大きく、下に操作ボタン。プロジェクター向けに明るい和紙＋常磐色の単一テーマ */
+:root{
+  color-scheme: light;
+  --paper:#f3f1e8;      /* 和紙 */
+  --ink:#1d2a24;        /* 墨に緑を少し */
+  --tokiwa:#1f6f50;     /* 常磐色（動詞カルタと同じ） */
+  --tokiwa-deep:#164f3a;
+  --kin:#c8901c;        /* ボス回の金 */
+  --shu:#c2412d;        /* 正解の朱 */
+  --line:#cfd6cc;
+  --muted:#5b6b62;
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --f-kobun:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-text-size-adjust:100%;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;gap:12px;
+  background-image:radial-gradient(circle at 100% 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%),
+                   radial-gradient(circle at 0 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%);
+  background-size:120px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--muted);font-size:clamp(14px,1.6vw,22px)}
+.pips{display:flex;gap:6px}
+.pip{width:clamp(14px,1.6vw,22px);height:clamp(14px,1.6vw,22px);border-radius:50%;border:2px solid var(--tokiwa);background:transparent}
+.pip.done{background:var(--tokiwa)}
+.pip.now{background:var(--kin);border-color:var(--kin)}
+main{order:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:clamp(8px,1.6vh,22px);overflow:auto;padding-top:clamp(4px,1vh,16px)}
+.search{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);flex-wrap:wrap}
+.search .timer{font-size:clamp(56px,9vw,150px)}
+.odai{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,8vw,140px);line-height:1.1;color:var(--ink);text-wrap:balance}
+.odai.boss{color:var(--kin)}
+h1,h2{margin:0;text-wrap:balance}
+.big-title{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,9vw,150px);color:var(--tokiwa);line-height:1.05;letter-spacing:.04em}
+.sub{font-size:clamp(16px,2.4vw,36px);font-weight:700}
+.tag{display:inline-block;background:var(--tokiwa);color:#fff;font-weight:900;padding:.25em .9em;border-radius:999px;font-size:clamp(16px,2.2vw,32px);letter-spacing:.05em}
+.tag.boss{background:var(--kin)}
+.tag .part{display:inline-block;background:#fff;color:var(--tokiwa);border-radius:999px;padding:0 .6em;margin-right:.5em;font-size:.8em}
+.tag.boss .part{color:var(--kin)}
+.tag.prev{background:#2f5d8a}
+.tag.prev .part{color:#2f5d8a}
+.kai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1100px;width:100%}
+.kai button{min-height:56px;font-size:clamp(15px,1.6vw,22px);line-height:1.3;padding:6px 10px;text-align:left}
+.kai button b{display:block;font-size:.8em;color:inherit;opacity:.85}
+.kai button[aria-pressed="true"]{background:var(--tokiwa);color:#fff}
+@media (max-width:700px){.kai{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);max-width:1300px;width:100%;text-align:left}
+.rule{background:#fff;border:2px solid var(--line);border-radius:14px;padding:clamp(12px,1.6vw,24px);display:flex;gap:14px;align-items:flex-start;min-width:0}
+.rule b.n{font-family:var(--f-display);font-weight:400;color:var(--tokiwa);font-size:clamp(28px,3.6vw,56px);line-height:1}
+.rule h3{margin:0 0 .25em;font-size:clamp(18px,2.3vw,34px)}
+.rule p{margin:0;font-size:clamp(14px,1.7vw,24px);line-height:1.6;color:var(--muted)}
+.round-no{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,9vw,150px);line-height:1;color:var(--tokiwa)}
+.round-no.boss{color:var(--kin)}
+.timer{font-family:var(--f-display);font-weight:400;font-size:clamp(64px,14vw,230px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.hot{color:var(--shu)}
+.count{font-family:var(--f-display);font-weight:400;font-size:clamp(100px,20vw,300px);line-height:1;color:var(--tokiwa);animation:pop .9s ease-out}
+@keyframes pop{from{transform:scale(1.5);opacity:.2}to{transform:scale(1);opacity:1}}
+.q-type{font-size:clamp(20px,3vw,48px);font-weight:900}
+.q-main{font-family:var(--f-kobun);font-weight:800;font-size:clamp(40px,8vw,140px);line-height:1.25;text-wrap:balance}
+.q-main .u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em;text-decoration-color:var(--shu)}
+.q-main.sentence{font-size:clamp(30px,5.6vw,96px)}
+.q-src{font-size:clamp(14px,1.6vw,22px);color:var(--muted)}
+.ans{font-family:var(--f-kobun);font-weight:800;font-size:clamp(40px,7.5vw,128px);color:var(--shu);line-height:1.2}
+.why{font-size:clamp(16px,2.2vw,34px);font-weight:700;max-width:1200px;line-height:1.6;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em}
+.answered .q-main{font-size:clamp(32px,5.5vw,96px)}
+.answered .q-main.sentence{font-size:clamp(24px,3.6vw,62px)}
+.answered .ans{font-size:clamp(34px,6vw,104px)}
+main.answered{gap:clamp(4px,.9vh,12px)}
+.answered .q-src{margin:0}
+.answered .ans.long{font-size:clamp(24px,3.8vw,64px)}
+.answered .why{font-size:clamp(15px,1.9vw,30px)}
+.bar{width:min(900px,90%);height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tokiwa);width:0}
+.hint{font-size:clamp(15px,2vw,30px);font-weight:700;color:var(--muted)}
+.hint strong{color:var(--ink)}
+footer{order:1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--tokiwa);background:#fff;color:var(--tokiwa);cursor:pointer}
+button.main-btn{background:var(--tokiwa);color:#fff;min-width:160px}
+button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+.keys{font-size:14px;color:var(--muted)}
+.notes{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(120px + env(safe-area-inset-top,0px));width:min(460px,calc(100% - 24px));max-height:60%;overflow:auto;background:#fff;border:2px solid var(--tokiwa);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.7;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.notes h4{margin:0 0 6px;color:var(--tokiwa)}
+.notes ul{margin:0;padding-left:1.2em}
+.podium{display:flex;gap:clamp(10px,2vw,28px);flex-wrap:wrap;justify-content:center}
+.podium div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em;font-size:clamp(18px,2.6vw,40px);font-weight:900}
+.podium div em{font-style:normal;font-family:var(--f-display);font-weight:400;color:var(--kin);font-size:1.4em;margin-right:.2em}
+.rules.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px}
+.rules.four .rule{flex-direction:column;gap:6px}
+@media (max-width:1000px){.rules.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.rules.four{grid-template-columns:minmax(0,1fr)} .rules{grid-template-columns:minmax(0,1fr)} .keys{display:none}}
+@media (prefers-reduced-motion:reduce){.count{animation:none}}
+</style>
+
+<div class="app">
+  <header>
+    <span id="hdLeft">活用バトル 助動詞編</span>
+    <span class="pips" id="pips" aria-label="回戦の進み"></span>
+  </header>
+  <main id="stage" aria-live="polite"></main>
+  <footer>
+    <button id="bBack" type="button">◀ もどる</button>
+    <button id="bNext" class="main-btn" type="button">すすむ ▶</button>
+    <button id="bRoll" type="button">別のお題</button>
+    <button id="bNotes" type="button">先生メモ</button>
+    <span class="keys">スペース・→ すすむ／← もどる／R 別のお題／N メモ</span>
+  </footer>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+const R = (w, r) => w + (r ? `<span style="font-size:.45em;font-family:var(--f-body)">（${r}）</span>` : "");
+
+// 助動詞編：前回が第一回なら6回戦すべて「ず」。第二回以降は1〜3回戦が復習（動詞2問＋それより前に習った助動詞）、4〜6回戦が前回の授業（学習冊子③の第◯回）
+const V_KIND = [
+  {q:"着る", r:"きる", a:"カ行上一段活用", w:"「ひいきにみゐる」の「き」。き・き・きる・きる・きれ・きよ。"},
+  {q:"試みる", r:"こころみる", a:"マ行上一段活用", w:"「ひいきにみゐる」の「み」。"},
+  {q:"居る", r:"ゐる", a:"ワ行上一段活用", w:"「ゐ」はワ行。「ひいきにみゐる」の「ゐ」。"},
+  {q:"蹴る", r:"ける", a:"カ行下一段活用", w:"下一段は「蹴る」ひとつだけ。"},
+  {q:"来", r:"く", a:"カ行変格活用", w:"こ・き・く・くる・くれ・こ（こよ）。"},
+  {q:"往ぬ", r:"いぬ", a:"ナ行変格活用", w:"ナ変は「死ぬ」「往ぬ（去ぬ）」の二つだけ。"},
+  {q:"侍り", r:"はべり", a:"ラ行変格活用", w:"ラ変は「あり・をり・侍り・いまそかり」。"},
+  {q:"おはす", r:"", a:"サ行変格活用", w:"「す」「おはす」と「〜す（ず）」のつく語。"},
+  {q:"思ふ", r:"おもふ", a:"ハ行四段活用", w:"「思はず」でア段なので四段。"},
+  {q:"落つ", r:"おつ", a:"タ行上二段活用", w:"「落ちず」でイ段なので上二段。"},
+  {q:"老ゆ", r:"おゆ", a:"ヤ行上二段活用", w:"「老いず」でイ段なので上二段。「ゆ」があるのでヤ行。"},
+  {q:"受く", r:"うく", a:"カ行下二段活用", w:"「受けず」でエ段なので下二段。"},
+  {q:"得", r:"う", a:"ア行下二段活用", w:"え・え・う・うる・うれ・えよ。ア行の動詞は「得」「心得」など。"},
+  {q:"植う", r:"うう", a:"ワ行下二段活用", w:"ゑ・ゑ・う・うる・うれ・ゑよ。「ゑ」はワ行。"},
+  {q:"詣づ", r:"まうづ", a:"ダ行下二段活用", w:"「詣でず」でエ段なので下二段。"},
+  {q:"おぼゆ", r:"", a:"ヤ行下二段活用", w:"「おぼえず」でエ段なので下二段。「ゆ」があるのでヤ行。"},
+];
+const V_FORM = [
+  {q:"来 ▶ 命令形", r:"く", a:"来（こ）・来よ（こよ）", w:"カ変：こ・き・く・くる・くれ・こ（こよ）"},
+  {q:"来 ▶ 連用形", r:"く", a:"来（き）", w:"カ変：こ・き・く・くる・くれ・こ（こよ）"},
+  {q:"す ▶ 已然形", a:"すれ", w:"サ変：せ・し・す・する・すれ・せよ"},
+  {q:"おはす ▶ 未然形", a:"おはせ", w:"サ変：せ・し・す・する・すれ・せよ"},
+  {q:"死ぬ ▶ 連体形", a:"死ぬる", w:"ナ変：な・に・ぬ・ぬる・ぬれ・ね"},
+  {q:"往ぬ ▶ 已然形", r:"いぬ", a:"往ぬれ", w:"ナ変：な・に・ぬ・ぬる・ぬれ・ね"},
+  {q:"あり ▶ 終止形", a:"あり", w:"ラ変は終止形が「り」（イ段）。ら・り・り・る・れ・れ"},
+  {q:"見る ▶ 已然形", a:"見れ", w:"上一段：み・み・みる・みる・みれ・みよ"},
+  {q:"蹴る ▶ 連用形", a:"蹴（け）", w:"下一段：け・け・ける・ける・けれ・けよ"},
+  {q:"起く ▶ 連体形", a:"起くる", w:"上二段：き・き・く・くる・くれ・きよ"},
+  {q:"落つ ▶ 已然形", a:"落つれ", w:"上二段：ち・ち・つ・つる・つれ・ちよ"},
+  {q:"受く ▶ 命令形", a:"受けよ", w:"下二段：け・け・く・くる・くれ・けよ"},
+  {q:"得 ▶ 連体形", r:"う", a:"得る（うる）", w:"ア行下二段：え・え・う・うる・うれ・えよ"},
+  {q:"植う ▶ 未然形", a:"植ゑ", w:"ワ行下二段：ゑ・ゑ・う・うる・うれ・ゑよ"},
+  {q:"おぼゆ ▶ 連体形", a:"おぼゆる", w:"ヤ行下二段：え・え・ゆ・ゆる・ゆれ・えよ"},
+  {q:"書く ▶ 已然形", a:"書け", w:"四段：か・き・く・く・け・け"},
+];
+// 前回が第一回のときの4回戦：冊子の「ず」の例文で、すぐ上の動詞の活用の種類を問う（未習の助動詞の解説はしない）
+const V_SENT = [
+  {s:1, q:"山までは<span class=u>見</span>ず", src:"徒然草", a:"マ行上一段活用", w:"基本形は「見る」。「ひいきにみゐる」の「み」。"},
+  {s:1, q:"扇もくしに<span class=u>定まら</span>ず", src:"平家物語", a:"ラ行四段活用", w:"基本形は「定まる」。「ず」の上がア段なので四段。"},
+  {s:1, q:"平家の方には音も<span class=u>せ</span>ず", src:"平家物語", a:"サ行変格活用", w:"基本形は「す」。せ・し・す・する・すれ・せよ。"},
+  {s:1, q:"〜とも<span class=u>おぼえ</span>ず", src:"平家物語", a:"ヤ行下二段活用", w:"基本形は「おぼゆ」。「ず」の上がエ段なので下二段。"},
+  {s:1, q:"取るもの手に<span class=u>つか</span>ず", src:"おくのほそ道", a:"カ行四段活用", w:"基本形は「つく」。「ず」の上がア段なので四段。"},
+  {s:1, q:"目にはさやかに<span class=u>見え</span>ねども", src:"古今和歌集", a:"ヤ行下二段活用", w:"基本形は「見ゆ」。「見る」（上一段）とは別の語。"},
+  {s:1, q:"<span class=u>名乗ら</span>ずとも頸を取つて人に問へ", src:"平家物語", a:"ラ行四段活用", w:"基本形は「名乗る」。「ず」の上がア段なので四段。"},
+];
+// 前回が第一回のとき：6回戦すべて「ず」。第二回以降の3回戦（これまでの助動詞）には影響しない
+const ZU_KATSUYO = [
+  {q:"ず ▶ 未然形", a:"ず", w:"ず・ず・ず・ぬ・ね・○"},
+  {q:"ず ▶ 連用形", a:"ず", w:"ず・ず・ず・ぬ・ね・○"},
+  {q:"ず ▶ 終止形", a:"ず", w:"言い切りは「ず」。ず・ず・ず・ぬ・ね・○"},
+  {q:"ず ▶ 連体形", a:"ぬ", w:"下に体言がくると「ぬ」。ず・ず・ず・ぬ・ね・○"},
+  {q:"ず ▶ 已然形", a:"ね", w:"「ども」「ば」の前は「ね」。ず・ず・ず・ぬ・ね・○"},
+  {q:"ず ▶ 命令形", a:"なし（○）", w:"命令形の欄は空き。ず・ず・ず・ぬ・ね・○"},
+  {q:"「ず」の活用を<br>全部言え", a:"ず・ず・ず・ぬ・ね", w:"未然・連用・終止・連体・已然の順。命令形はなし。"},
+];
+const ZU_JOIN_SEI = [
+  {q:"書く＋ず", a:"書かず", w:"「ず」は未然形につく。四段の未然形はア段。"},
+  {q:"思ふ＋ず", a:"思はず", w:"四段の未然形はア段。ハ行なので「は」。"},
+  {q:"起く＋ず", a:"起きず", w:"上二段の未然形は「き」。"},
+  {q:"落つ＋ず", a:"落ちず", w:"上二段の未然形は「ち」。"},
+  {q:"老ゆ＋ず", a:"老いず", w:"ヤ行上二段の未然形は「い」。"},
+  {q:"受く＋ず", a:"受けず", w:"下二段の未然形は「け」。"},
+  {q:"詣づ＋ず", r:"まうづ", a:"詣でず", w:"ダ行下二段の未然形は「で」。"},
+  {q:"おぼゆ＋ず", a:"おぼえず", w:"ヤ行下二段の未然形は「え」。"},
+  {q:"植う＋ず", a:"植ゑず", w:"ワ行下二段の未然形は「ゑ」。"},
+  {q:"得＋ず", r:"う", a:"得ず（えず）", w:"ア行下二段の未然形は「え」。"},
+];
+const ZU_JOIN_HEN = [
+  {q:"来＋ず", r:"く", a:"来ず（こず）", w:"カ変の未然形は「こ」。"},
+  {q:"す＋ず", a:"せず", w:"サ変の未然形は「せ」。"},
+  {q:"おはす＋ず", a:"おはせず", w:"サ変の未然形は「せ」。"},
+  {q:"死ぬ＋ず", a:"死なず", w:"ナ変の未然形は「な」。"},
+  {q:"往ぬ＋ず", r:"いぬ", a:"往なず", w:"ナ変の未然形は「な」。"},
+  {q:"あり＋ず", a:"あらず", w:"ラ変の未然形は「ら」。"},
+  {q:"侍り＋ず", r:"はべり", a:"侍らず", w:"ラ変の未然形は「ら」。"},
+  {q:"見る＋ず", a:"見ず", w:"上一段の未然形は「み」。「見らず」ではない。"},
+  {q:"着る＋ず", r:"きる", a:"着ず（きず）", w:"上一段の未然形は「き」。「着らず」ではない。"},
+  {q:"居る＋ず", r:"ゐる", a:"居ず（ゐず）", w:"上一段の未然形は「ゐ」。"},
+  {q:"蹴る＋ず", r:"ける", a:"蹴ず（けず）", w:"下一段の未然形は「け」。「蹴らず」ではない。"},
+];
+const ZU_BUN = [
+  {s:1, q:"目に<span class=u>見え（ず）</span>鬼神をも", src:"古今和歌集 仮名序", a:"見えぬ", w:"下が「鬼神」（体言）なので連体形「ぬ」。"},
+  {s:1, q:"目にはさやかに<span class=u>見え（ず）</span>ども", src:"古今和歌集", a:"見えねども", w:"「ども」は已然形につくので「ね」。"},
+  {s:1, q:"山までは<span class=u>見（ず）</span>。", src:"徒然草", a:"見ず", w:"文の終わりなので終止形「ず」。"},
+  {q:"知る＋ず＋人", a:"知らぬ人", w:"「知ら」＋連体形「ぬ」＋人。"},
+  {q:"咲く＋ず＋花", a:"咲かぬ花", w:"「咲か」＋連体形「ぬ」＋花。"},
+  {q:"思ふ＋ず＋ども", a:"思はねども", w:"「思は」＋已然形「ね」＋ども。"},
+  {q:"聞く＋ず＋ば", a:"聞かねば", w:"「聞か」＋已然形「ね」＋ば。"},
+];
+
+const LESSONS = [
+  { no:1, title:"打消「ず」", p:"第一回",
+    join:{type:"＋ず でつなげて言え！", note:"上の動詞を未然形にして「ず」をつける。変格・一段・下二段で差がつく。", pool:[
+      {q:"書く＋ず", a:"書かず", w:"「ず」は未然形につく。四段の未然形はア段。"},
+      {q:"起く＋ず", a:"起きず", w:"上二段の未然形は「き」。"},
+      {q:"受く＋ず", a:"受けず", w:"下二段の未然形は「け」。"},
+      {q:"来＋ず", r:"く", a:"来ず（こず）", w:"カ変の未然形は「こ」。"},
+      {q:"す＋ず", a:"せず", w:"サ変の未然形は「せ」。"},
+      {q:"見る＋ず", a:"見ず", w:"上一段の未然形は「み」。「見らず」ではない。"},
+      {q:"死ぬ＋ず", a:"死なず", w:"ナ変の未然形は「な」。"},
+      {q:"あり＋ず", a:"あらず", w:"ラ変の未然形は「ら」。"},
+      {q:"植う＋ず", a:"植ゑず", w:"ワ行下二段の未然形は「ゑ」。"},
+      {q:"おぼゆ＋ず", a:"おぼえず", w:"ヤ行下二段の未然形は「え」。"},
+    ]},
+    form:{type:"「ず」を活用させよ！", note:"「ず」の活用は ず・ず・ず・ぬ・ね（○）。補助活用（ざら・ざり…）は第六回。", pool:[
+      {q:"ず ▶ 連体形", a:"ぬ", w:"ず・ず・ず・ぬ・ね。下に体言がくると「ぬ」。"},
+      {q:"ず ▶ 已然形", a:"ね", w:"ず・ず・ず・ぬ・ね。「ども」「ば」の前は「ね」。"},
+      {q:"ず ▶ 終止形", a:"ず", w:"言い切りは「ず」。"},
+      {s:1, q:"目に<span class=u>見え（ず）</span>鬼神をも", src:"古今和歌集 仮名序", a:"見えぬ", w:"下が「鬼神」（体言）なので連体形「ぬ」。"},
+      {s:1, q:"目にはさやかに<span class=u>見え（ず）</span>ども", src:"古今和歌集", a:"見えねども", w:"「ども」は已然形につくので「ね」。"},
+      {s:1, q:"山までは<span class=u>見（ず）</span>。", src:"徒然草", a:"見ず", w:"文の終わりなので終止形「ず」。"},
+      {q:"知る＋ず＋人", a:"知らぬ人", w:"「知ら」＋連体形「ぬ」＋人。"},
+    ]},
+    boss:[
+      {q:"来＋ず＋ども", r:"く", a:"来ねども（こねども）", w:"カ変の未然形「こ」＋「ず」の已然形「ね」＋ども。"},
+      {q:"得＋ず＋こと", r:"う", a:"得ぬこと（えぬこと）", w:"ア行下二段の未然形「え」＋「ず」の連体形「ぬ」。"},
+      {q:"見る＋ず＋とき", a:"見ぬとき", w:"上一段の未然形「み」＋連体形「ぬ」＋とき。"},
+      {q:"「ず」の接続は？", a:"未然形", w:"書か＋ず、起き＋ず、受け＋ず。上の語は未然形になる。"},
+      {s:1, q:"目に見え<span class=u>ぬ</span>鬼神をも<br><span style='font-size:.6em'>基本形と活用形は？</span>", src:"古今和歌集 仮名序", a:"「ず」の連体形", w:"下が「鬼神」（体言）なので連体形「ぬ」。"},
+      {s:1, q:"目にはさやかに見え<span class=u>ね</span>ども<br><span style='font-size:.6em'>基本形と活用形は？</span>", src:"古今和歌集", a:"「ず」の已然形", w:"「ども」は已然形につくので「ね」。"},
+    ]},
+  { no:2, title:"過去「き」「けり」", p:"第二回",
+    join:{type:"＋き・けり でつなげて言え！", note:"「き」「けり」は連用形につく。", pool:[
+      {q:"書く＋けり", a:"書きけり", w:"「けり」は連用形につく。四段の連用形はイ段。"},
+      {q:"見る＋けり", a:"見けり", w:"上一段の連用形は「み」。"},
+      {q:"起く＋けり", a:"起きけり", w:"上二段の連用形は「き」。"},
+      {q:"詣づ＋けり", r:"まうづ", a:"詣でけり", w:"ダ行下二段の連用形は「で」。"},
+      {q:"死ぬ＋けり", a:"死にけり", w:"ナ変の連用形は「に」。"},
+      {q:"す＋けり", a:"しけり", w:"サ変の連用形は「し」。"},
+      {q:"来＋けり", r:"く", a:"来けり（きけり）", w:"カ変の連用形は「き」。"},
+      {q:"登る＋き", a:"登りき", w:"「き」も連用形につく。"},
+      {q:"受く＋き", a:"受けき", w:"下二段の連用形は「け」。"},
+    ]},
+    form:{type:"「き」「けり」を活用させよ！", note:"き＝（せ）・○・き・し・しか・○、けり＝（けら）・○・けり・ける・けれ・○。", pool:[
+      {q:"き ▶ 連体形", a:"し", w:"（せ）・○・き・し・しか・○"},
+      {q:"き ▶ 已然形", a:"しか", w:"（せ）・○・き・し・しか・○"},
+      {q:"けり ▶ 連体形", a:"ける", w:"けりはラ変「あり」と同じ並び。（けら）・○・けり・ける・けれ・○"},
+      {q:"けり ▶ 已然形", a:"けれ", w:"（けら）・○・けり・ける・けれ・○"},
+      {s:1, q:"さぬきのみやつことなむいひ<span class=u>ける</span>", src:"竹取物語", a:"連体形（基本形 けり）", w:"上に「なむ」があるので係り結びで連体形。"},
+      {s:1, q:"尊くこそおはし<span class=u>けれ</span>", src:"徒然草", a:"已然形（基本形 けり）", w:"上に「こそ」があるので係り結びで已然形。"},
+      {s:1, q:"聞き<span class=u>し</span>にも過ぎて", src:"徒然草", a:"連体形（基本形 き）", w:"「し」を見たら「き」を疑おう。下に「に」が続く連体形。"},
+    ]},
+    boss:[
+      {s:1, q:"見わたせば花も紅葉もなかり<span class=u>けり</span><br><span style='font-size:.6em'>過去？ 詠嘆？</span>", src:"新古今和歌集", a:"詠嘆", w:"和歌で、今はじめて気づいた感動。「なかったのだなあ」。"},
+      {s:1, q:"竹取の翁といふものあり<span class=u>けり</span><br><span style='font-size:.6em'>過去？ 詠嘆？</span>", src:"竹取物語", a:"過去", w:"物語は「〜けり」で語られる。「いた」。"},
+      {q:"「し」「しか」を見たら、何を疑う？", a:"過去の「き」", w:"「き」の連体形が「し」、已然形が「しか」。"},
+      {q:"「き」と「けり」のちがいは？", a:"き＝自分が体験した過去<br>けり＝伝え聞いた過去", w:"仁和寺の法師の言葉は「き」、地の文は「けり」。"},
+      {q:"「けり」と同じ並びで活用する動詞は？", a:"ラ変「あり」", w:"ら・り・り・る・れ・れ と同じ並び。"},
+      {q:"す＋けり＋とき", a:"しけるとき", w:"サ変の連用形「し」＋けりの連体形「ける」。"},
+    ]},
+  { no:3, title:"完了「つ」「ぬ」「たり」「り」", p:"第三回",
+    join:{type:"＋つ・ぬ・たり・り でつなげて言え！", note:"つ・ぬ・たりは連用形。「り」だけはサ変の未然形・四段の已然形（サ未四已）。", pool:[
+      {q:"傾く＋ぬ", a:"傾きぬ", w:"「ぬ」（完了）は連用形につく。"},
+      {q:"思ふ＋つ", a:"思ひつ", w:"「つ」は連用形につく。"},
+      {q:"見る＋つ", a:"見つ", w:"上一段の連用形は「み」。"},
+      {q:"来＋ぬ", r:"く", a:"来ぬ（きぬ）", w:"カ変の連用形は「き」。「こぬ」だと打消になる。"},
+      {q:"青む＋たり", a:"青みたり", w:"「たり」は連用形につく。"},
+      {q:"射る＋たり", r:"いる", a:"射たり", w:"上一段の連用形は「い」。"},
+      {q:"立つ＋り", a:"立てり", w:"「り」は四段の已然形につく（サ未四已）。"},
+      {q:"渡す＋り", a:"渡せり", w:"四段の已然形「渡せ」＋り。"},
+      {q:"死す＋り", a:"死せり", w:"サ変の未然形「せ」＋り。"},
+      {q:"寝＋たり", r:"ぬ", a:"寝たり（ねたり）", w:"下二段の連用形は「ね」。"},
+    ]},
+    form:{type:"活用させよ！ つ・ぬ・たり・り", note:"つ＝て・て・つ・つる・つれ・てよ／ぬ＝な・に・ぬ・ぬる・ぬれ・ね／たり・り＝ラ変型。", pool:[
+      {q:"ぬ ▶ 連体形", a:"ぬる", w:"な・に・ぬ・ぬる・ぬれ・ね（ナ変と同じ並び）"},
+      {q:"ぬ ▶ 已然形", a:"ぬれ", w:"な・に・ぬ・ぬる・ぬれ・ね"},
+      {q:"ぬ ▶ 連用形", a:"に", w:"「〜にけり」の「に」。"},
+      {q:"つ ▶ 連体形", a:"つる", w:"て・て・つ・つる・つれ・てよ（下二段と同じ並び）"},
+      {q:"つ ▶ 命令形", a:"てよ", w:"て・て・つ・つる・つれ・てよ"},
+      {q:"たり ▶ 連体形", a:"たる", w:"たら・たり・たり・たる・たれ・たれ"},
+      {q:"り ▶ 連体形", a:"る", w:"ら・り・り・る・れ・れ"},
+      {q:"り ▶ 已然形", a:"れ", w:"ら・り・り・る・れ・れ"},
+    ]},
+    boss:[
+      {s:1, q:"「あ、射<span class=u>たり</span>。」と言ふ人もあり", src:"平家物語", a:"完了", w:"扇を射た！ という「〜た」。"},
+      {s:1, q:"世の中になき花の木ども立て<span class=u>り</span>", src:"竹取物語", a:"存続", w:"木が立っている、という「〜ている」。"},
+      {s:1, q:"とく破り<span class=u>て</span>む", src:"土佐日記", a:"強意（「つ」の未然形）", w:"「つ」「ぬ」が「む」の前にくると「きっと〜」。"},
+      {q:"打消の「ぬ」はどっち？<br>Ａ 月傾きぬ　Ｂ 目に見えぬ鬼神", a:"Ｂ", w:"Ｂは未然形「見え」について下に体言。Ａは連用形「傾き」につく完了。"},
+      {q:"「り」の接続は？", a:"サ変の未然形・四段の已然形", w:"「サ未四已（さみしい）」。せ＋り、書け＋り。"},
+      {q:"思ふ＋り＋人", a:"思へる人", w:"四段の已然形「思へ」＋りの連体形「る」。"},
+    ]},
+  { no:4, title:"推量「む」", p:"第四回",
+    join:{type:"＋む でつなげて言え！", note:"「む」は未然形につく。", pool:[
+      {q:"行く＋む", a:"行かむ", w:"「む」は未然形につく。"},
+      {q:"見る＋む", a:"見む", w:"上一段の未然形は「み」。"},
+      {q:"来＋む", r:"く", a:"来む（こむ）", w:"カ変の未然形は「こ」。"},
+      {q:"す＋む", a:"せむ", w:"サ変の未然形は「せ」。"},
+      {q:"あり＋む", a:"あらむ", w:"ラ変の未然形は「ら」。"},
+      {q:"受く＋む", a:"受けむ", w:"下二段の未然形は「け」。"},
+      {q:"起く＋む", a:"起きむ", w:"上二段の未然形は「き」。"},
+      {q:"死ぬ＋む", a:"死なむ", w:"ナ変の未然形は「な」。"},
+      {q:"帰る＋む", a:"帰らむ", w:"四段の未然形はア段。"},
+    ]},
+    form:{type:"「む」の活用形は？", note:"む＝○・○・む・む・め・○。「ん」とも書く。", pool:[
+      {q:"む ▶ 已然形", a:"め", w:"○・○・む・む・め・○"},
+      {q:"む ▶ 連体形", a:"む", w:"○・○・む・む・め・○"},
+      {s:1, q:"これやわが求むる山なら<span class=u>む</span>と思ひて", src:"竹取物語", a:"終止形", w:"「と」の前で言い切っている。"},
+      {s:1, q:"助け参らせ<span class=u>ん</span>とは存じ候へども", src:"平家物語", a:"終止形", w:"「と」の前で言い切っている。"},
+      {s:1, q:"人手にかけ参らせ<span class=u>ん</span>より", src:"平家物語", a:"連体形", w:"下に「より」（助詞）が続く。文の途中。"},
+      {s:1, q:"後の御孝養をこそ仕り候は<span class=u>め</span>", src:"平家物語", a:"已然形", w:"上に「こそ」があるので係り結びで已然形「め」。"},
+      {s:1, q:"深き故あら<span class=u>ん</span>。", src:"徒然草", a:"終止形", w:"文の終わり。"},
+    ]},
+    boss:[
+      {s:1, q:"兼平はこの敵防き候は<span class=u>ん</span>", src:"平家物語", a:"意志", w:"主語が自分（兼平）。「防ぎましょう」。"},
+      {s:1, q:"深き故あら<span class=u>ん</span>", src:"徒然草", a:"推量", w:"主語が三人称（わけ）。「あるのだろう」。"},
+      {s:1, q:"人手にかけ参らせ<span class=u>ん</span>より", src:"平家物語", a:"婉曲", w:"文の途中で、下に続く。「〜ような（こと）より」。"},
+      {s:1, q:"これやわが求むる山なら<span class=u>む</span>", src:"竹取物語", a:"推量", w:"「これが探している山なのだろうか」。"},
+      {q:"主語が一人称なら？　二人称なら？", a:"一人称＝意志<br>二人称＝適当・勧誘", w:"三人称なら推量。"},
+      {q:"文の途中で、下に体言が続く「む」は？", a:"婉曲（〜ような）", w:"下に「は」「が」などの助詞が続くなら仮定。"},
+    ]},
+  { no:5, title:"「る・らる」「す・さす」", p:"第五回",
+    join:{type:"どっちをつける？ つなげて言え！", note:"四段・ナ変・ラ変の未然形には る・す、それ以外には らる・さす。", pool:[
+      {q:"言ふ＋（る・らる）", a:"言はる", w:"四段なので「る」。"},
+      {q:"見る＋（る・らる）", a:"見らる", w:"上一段なので「らる」。"},
+      {q:"ほむ＋（る・らる）", a:"ほめらる", w:"下二段なので「らる」。"},
+      {q:"す＋（る・らる）", a:"せらる", w:"サ変なので「らる」。"},
+      {q:"笑ふ＋（る・らる）", a:"笑はる", w:"四段なので「る」。"},
+      {q:"書く＋（す・さす）", a:"書かす", w:"四段なので「す」。"},
+      {q:"見る＋（す・さす）", a:"見さす", w:"上一段なので「さす」。"},
+      {q:"あぐ＋（す・さす）", a:"あげさす", w:"下二段なので「さす」。"},
+      {q:"来＋（す・さす）", r:"く", a:"来さす（こさす）", w:"カ変なので「さす」。"},
+      {q:"名乗る＋（す・さす）", a:"名乗らす", w:"四段なので「す」。"},
+    ]},
+    form:{type:"活用させよ！ る・らる・す・さす", note:"4つとも下二段と同じ並び（る・らる・す・さすの命令形は れよ・られよ・せよ・させよ）。", pool:[
+      {q:"る ▶ 連体形", a:"るる", w:"れ・れ・る・るる・るれ・れよ"},
+      {q:"る ▶ 連用形", a:"れ", w:"れ・れ・る・るる・るれ・れよ"},
+      {q:"らる ▶ 連体形", a:"らるる", w:"られ・られ・らる・らるる・らるれ・られよ"},
+      {q:"らる ▶ 已然形", a:"らるれ", w:"られ・られ・らる・らるる・らるれ・られよ"},
+      {q:"す ▶ 連用形", a:"せ", w:"せ・せ・す・する・すれ・せよ"},
+      {q:"す ▶ 連体形", a:"する", w:"せ・せ・す・する・すれ・せよ"},
+      {q:"さす ▶ 命令形", a:"させよ", w:"させ・させ・さす・さする・さすれ・させよ"},
+      {q:"さす ▶ 已然形", a:"さすれ", w:"させ・させ・さす・さする・さすれ・させよ"},
+    ]},
+    boss:[
+      {s:1, q:"片雲の風にさそは<span class=u>れ</span>て", src:"おくのほそ道", a:"受身", w:"風に「さそわれて」。"},
+      {s:1, q:"風の音にぞおどろか<span class=u>れ</span>ぬる", src:"古今和歌集", a:"自発", w:"「自然とはっと気づかされた」。"},
+      {s:1, q:"生年十七にぞなら<span class=u>れ</span>ける", src:"平家物語", a:"尊敬", w:"敦盛の年を、敬って「おなりになった」。"},
+      {s:1, q:"舅にほめ<span class=u>らるる</span>婿", src:"枕草子", a:"受身", w:"舅に「ほめられる」。"},
+      {s:1, q:"秋田をよびて、つけ<span class=u>さす</span>", src:"竹取物語", a:"使役", w:"秋田に名を「つけさせる」。"},
+      {q:"「る」「す」がつくのは何活用の未然形？", a:"四段・ナ変・ラ変", w:"どれも未然形がア段になる。それ以外は らる・さす。"},
+    ]},
+  { no:6, title:"「ず」の補助活用", p:"第六回",
+    join:{type:"つなげて言え！ ず＋助動詞", note:"「ず」の下に助動詞が続くときは、補助活用（ざら・ざり・○・ざる・ざれ・ざれ）。", pool:[
+      {q:"拝む＋ず＋けり", a:"拝まざりけり", w:"「けり」は連用形につくので「ざり」。"},
+      {q:"よむ＋ず＋けり", a:"よまざりけり", w:"「けり」の前は連用形「ざり」。"},
+      {q:"見る＋ず＋けり", a:"見ざりけり", w:"上一段の未然形「み」＋ざり＋けり。"},
+      {q:"寝＋ず＋む", r:"ぬ", a:"寝ざらむ（ねざらむ）", w:"「む」は未然形につくので「ざら」。"},
+      {q:"行く＋ず＋む", a:"行かざらむ", w:"「む」の前は未然形「ざら」。"},
+      {q:"来＋ず＋けり", r:"く", a:"来ざりけり（こざりけり）", w:"カ変の未然形「こ」＋ざり＋けり。"},
+      {q:"す＋ず＋けり", a:"せざりけり", w:"サ変の未然形「せ」＋ざり＋けり。"},
+      {q:"知る＋ず＋き", a:"知らざりき", w:"「き」も連用形につくので「ざり」。"},
+    ]},
+    form:{type:"「ず」の活用形は？", note:"本活用 ず・ず・ず・ぬ・ね・○／補助活用 ざら・ざり・○・ざる・ざれ・ざれ。", pool:[
+      {q:"ず（補助活用）▶ 未然形", a:"ざら", w:"ざら・ざり・○・ざる・ざれ・ざれ"},
+      {q:"ず（補助活用）▶ 連用形", a:"ざり", w:"ざら・ざり・○・ざる・ざれ・ざれ"},
+      {q:"ず（補助活用）▶ 命令形", a:"ざれ", w:"命令形は補助活用の「ざれ」だけ。"},
+      {s:1, q:"石清水を拝ま<span class=u>ざり</span>ければ", src:"徒然草", a:"連用形", w:"下に「けれ」（けり）が続く。"},
+      {s:1, q:"いづれか歌をよま<span class=u>ざり</span>ける", src:"古今和歌集 仮名序", a:"連用形", w:"下に「ける」（けり）が続く。"},
+      {s:1, q:"寝<span class=u>ざら</span>むもわろかりなむ", src:"宇治拾遺物語", a:"未然形", w:"下に「む」が続く。"},
+      {s:1, q:"巴は討たれ<span class=u>ざり</span>けり", src:"平家物語", a:"連用形", w:"下に「けり」が続く。"},
+    ]},
+    boss:[
+      {q:"未然形につく助動詞を全部言え", a:"ず・む・る・らる・す・さす", w:"前半の十二語のうち6つ。先に言い切った人の勝ち。"},
+      {q:"連用形につく助動詞を全部言え", a:"き・けり・つ・ぬ・たり", w:"前半の十二語のうち5つ。"},
+      {q:"ラ変「あり」と同じ並びの助動詞は？", a:"けり・たり・り", w:"「ず」の補助活用（ざら・ざり…）もラ変型。"},
+      {q:"打消「ぬ」と完了「ぬ」の見分け方は？", a:"上が未然形なら打消<br>連用形なら完了", w:"見えぬ（未然）→打消、傾きぬ（連用）→完了。"},
+      {q:"「き」の連体形・已然形は？", a:"し・しか", w:"（せ）・○・き・し・しか・○"},
+      {q:"「む」の意味を5つ言え", a:"意志・適当（勧誘）・推量・仮定・婉曲", w:"主語がだれか、文のどこにあるかで見分ける。"},
+    ]},
+];
+
+const PART = {rev:"復習", prev:"前回の授業"};
+function buildRounds(k){
+  const L = LESSONS[k-1];
+  if (k===1) return [
+    {type:"「ず」の活用を言え！", part:"prev", note:"ず・ず・ず・ぬ・ね・○。補助活用（ざら・ざり…）は第六回なので出さない。", pool:ZU_KATSUYO},
+    {type:"＋ず でつなげて言え！（四段・二段）", part:"prev", note:"上の動詞を未然形にして「ず」をつける。四段はア段、上二段はイ段、下二段はエ段。", pool:ZU_JOIN_SEI},
+    {type:"＋ず でつなげて言え！（変格・一段）", part:"prev", note:"変格と一段の未然形がねらい。「見らず」「蹴らず」としないように。", pool:ZU_JOIN_HEN},
+    {type:"傍線部の動詞は何行・何活用？", part:"prev", note:"冊子の「ず」の例文から。「ず」のすぐ上の動詞を見分ける。", pool:V_SENT},
+    {type:"文の中で「ず」を活用させよ！", part:"prev", note:"下に続く語で決まる。体言の前は「ぬ」、「ども」「ば」の前は「ね」。", pool:ZU_BUN},
+    {type:"ボス問題　2勝ぶん！", part:"prev", boss:true, note:"「ず」のまとめ。最終戦は勝つと2勝。", pool:L.boss},
+  ];
+  const prior = LESSONS.slice(0, k-1).flatMap(x => [...x.join.pool, ...x.form.pool, ...x.boss]);
+  const r3 = k===1
+    ? {type:"傍線部の動詞は何行・何活用？", part:"rev", note:"動詞の復習。冊子の「ず」の例文から。", pool:V_SENT}
+    : {type:"これまでの助動詞", part:"rev", note:`第${["一","二","三","四","五"].slice(0,k-1).join("・")}回の助動詞から。前回より前の内容のふりかえり。`, pool:prior};
+  return [
+    {type:"何行・何活用？", part:"rev", note:"動詞の復習。九つの活用すべてから。", pool:V_KIND},
+    {type:"指定の活用形を言え！", part:"rev", note:"動詞の復習。変格・一段・二段の連体形・已然形・命令形がねらい。", pool:V_FORM},
+    r3,
+    {...L.join, part:"prev"},
+    {...L.form, part:"prev"},
+    {type:"ボス問題　2勝ぶん！", part:"prev", boss:true, note:`前回（${L.p}）のまとめ。最終戦は勝つと2勝。`, pool:L.boss},
+  ];
+}
+let KAI = (()=>{ const m = location.hash.match(/k(\d)/); const n = m ? +m[1] : 1; return n>=1&&n<=LESSONS.length ? n : 1; })();
+let ROUNDS = buildRounds(KAI);
+
+const SEARCH_SEC = 10;
+const NOTES = {
+  title:["最初に、このクラスの「前回の授業」を選ぶ（学習冊子③の第何回まで進んだか）。選んだ回はURLの末尾（#k1〜#k6）にも残る。","所要 約6分：説明30秒＋6回戦×約50秒。前回が第一回なら6問すべて「ず」。第二回以降は1〜3回戦が復習、4〜6回戦が前回の授業。","時間が押したら3回戦を飛ばす。"],
+  rules:["「パン！」をしてから答えるのがコツ。だれが先かがはっきりして、もめない。","勝ち数は指で。同じ勝ち数の人と組むと、最後まで接戦になる。","相手が見つからない人は手を挙げる→先生が組ませる。奇数なら先生も参戦。"],
+  round:["お題を出したら黙って様子を見る。答えは5〜8秒たってから出す。","答えのあと、負けた人に「なんで？」と聞いて勝った人が一言説明する（3秒でよい）。"],
+  boss:["「ここまで負け越しの人もまだ逆転できるよ」と言ってから出すと盛り上がる。","「全部言え」の問題は、先に言い切った人の勝ち。"],
+  result:["勝ち数を指で上げたまま、7勝→6勝→…の順に立たせて拍手。","まちがいの多かった問題を1つだけ板書で確認してから、今日の回へ。"],
+};
+
+// slide list: title, rules, rounds..., result
+const slides = [{k:"title"},{k:"rules"}, ...ROUNDS.map((r,i)=>({k:"round",i})), {k:"result"}];
+let si = 0, phase = 0, timerId = null, picked = ROUNDS.map(()=>null), used = ROUNDS.map(()=>new Set());
+const $ = id => document.getElementById(id);
+
+function pick(i, force){
+  if (picked[i] !== null && !force) return;
+  const n = ROUNDS[i].pool.length;
+  if (used[i].size >= n) used[i].clear();
+  let k; do { k = Math.floor(Math.random()*n); } while (used[i].has(k) || (n>1 && k===picked[i]));
+  used[i].add(k); picked[i] = k;
+}
+
+function clearTimer(){ if (timerId){ clearInterval(timerId); clearTimeout(timerId); timerId=null; } }
+
+function pips(){
+  const cur = slides[si];
+  $("pips").innerHTML = ROUNDS.map((r,i)=>{
+    let c = "pip";
+    if (cur.k==="result" || (cur.k==="round" && i < cur.i)) c += " done";
+    if (cur.k==="round" && i===cur.i) c += " now";
+    return `<span class="${c}" title="${i+1}回戦"></span>`;
+  }).join("");
+}
+
+function render(){
+  clearTimer();
+  const s = slides[si], st = $("stage");
+  st.classList.remove("answered");
+  $("bRoll").hidden = !(s.k==="round" && phase>=2);
+  $("bBack").disabled = si===0 && phase===0;
+  pips();
+  if (s.k==="title"){
+    const L = LESSONS[KAI-1];
+    st.innerHTML = `<span class="tag">授業はじめの5分　学習冊子③</span>
+      <h1 class="big-title" style="font-size:clamp(40px,7vw,120px)">活用バトル 助動詞編</h1>
+      <p class="sub">${KAI===1?'6問すべて 打消「ず」':'復習 3問 ＋ 前回の授業 3問'}　<span style="color:var(--tokiwa)">前回：${L.p}　${L.title}</span></p>
+      <div class="kai" id="kai">${LESSONS.map(x=>`<button type="button" data-k="${x.no}" aria-pressed="${x.no===KAI}"><b>前回が${x.p}</b>${x.title}</button>`).join("")}</div>`;
+    st.querySelectorAll("#kai button").forEach(b=>b.onclick=()=>setKai(+b.dataset.k));
+  } else if (s.k==="rules"){
+    st.innerHTML = `<h2 class="sub">ルールは4つだけ</h2>
+      <div class="rules">
+        <div class="rule"><b class="n">1</b><div><h3>まだ戦っていない人と組む</h3><p>10秒で相手を見つけ、「よろしく！」でグータッチ。</p></div></div>
+        <div class="rule"><b class="n">2</b><div><h3>「パン！」と手をたたいてから答える</h3><p>先にたたいた人に答える権利。まちがえたら相手に権利が移る。</p></div></div>
+        <div class="rule"><b class="n">3</b><div><h3>正解で1勝</h3><p>どちらも答えられない・同時なら、じゃんけんで決める。</p></div></div>
+        <div class="rule"><b class="n">4</b><div><h3>勝ち数は指で数える</h3><p>相手さがしのとき指を見せて、<strong>同じ勝ち数の人</strong>をさがそう。</p></div></div>
+      </div>`;
+  } else if (s.k==="round"){
+    const r = ROUNDS[s.i]; pick(s.i); const q = r.pool[picked[s.i]];
+    const no = `${s.i+1}回戦`;
+    const cls = `tag ${r.boss?'boss':r.part==='prev'?'prev':''}`;
+    const label = `<span class="${cls}"><span class="part">${PART[r.part]}</span>${no}　${r.type}</span>`;
+    if (phase===0 && r.demo){
+      st.innerHTML = `<div class="round-no">例題</div>
+        <p class="sub">まず先生と代表の人で やってみせます</p>
+        <div class="rules four">
+          <div class="rule"><b class="n">1</b><div><h3>「よろしく！」でグータッチ</h3><p>本番では10秒で、まだ戦っていない人をさがす。</p></div></div>
+          <div class="rule"><b class="n">2</b><div><h3>3・2・1でお題が出る</h3><p>お題は「何行・何活用？」。</p></div></div>
+          <div class="rule"><b class="n">3</b><div><h3>「パン！」してから答える</h3><p>まちがえたら相手に答える権利が移る。</p></div></div>
+          <div class="rule"><b class="n">4</b><div><h3>勝った人は指を1本</h3><p>例題は勝ち数に入れない。</p></div></div>
+        </div>`;
+    } else if (phase===0){
+      st.innerHTML = `<span class="${cls}"><span class="part">${PART[r.part]}</span>${no}${s.i===ROUNDS.length-1?'　最終戦':''}　つぎのお題</span>
+        <div class="odai ${r.boss?'boss':''}">${r.type}</div>
+        <div class="search"><div class="timer" id="tm">${SEARCH_SEC}</div>
+          <div style="text-align:left"><p class="sub" style="margin:0">まだ戦っていない人をさがせ！</p>
+          <p class="hint" style="margin:.3em 0 0">勝ち数の指を見せて、<strong>同じ数の人</strong>と組もう</p></div></div>`;
+      let t = SEARCH_SEC;
+      timerId = setInterval(()=>{ t--; const el=$("tm"); if(!el) return clearTimer();
+        el.textContent = t>0 ? t : "組んだ？"; el.classList.toggle("hot", t<=3);
+        if (t<=0) clearTimer(); }, 1000);
+    } else if (phase===1){
+      let n = 3; st.innerHTML = `${label}<div class="count" id="ct">${n}</div>`;
+      timerId = setInterval(()=>{ n--; if (n<=0){ clearTimer(); phase=2; render(); return; }
+        const el=$("ct"); el.textContent=n; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; }, 800);
+    } else {
+      const plain = t => t.replace(/<[^>]+>/g,"");
+      const sent = r.sentence || q.s || plain(q.q).length > 10;
+      const qHtml = `<div class="q-main ${sent?'sentence':''}">${sent?q.q:R(q.q,q.r)}</div>${q.src?`<p class="q-src">『${q.src}』</p>`:""}`;
+      if (phase===2){
+        st.innerHTML = `${label}${qHtml}<div class="bar"><i id="br"></i></div><p class="hint">パン！してから答えよう</p>`;
+        const br=$("br"); br.style.transition="none"; br.style.width="0";
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ br.style.transition="width 8s linear"; br.style.width="100%"; }));
+      } else {
+        st.classList.add("answered");
+        st.innerHTML = `${label}${qHtml}<div class="ans ${plain(q.a).length>12?'long':''}">${q.a}</div><div class="why">${q.w}</div>
+          <p class="hint">勝った人は指を${r.boss?'<strong>2本</strong>':'1本'}ふやす</p>`;
+      }
+    }
+  } else {
+    st.innerHTML = `<h2 class="big-title" style="font-size:clamp(40px,7vw,120px)">結果発表</h2>
+      <p class="sub">指で勝ち数を上げたまま、呼ばれたら起立！</p>
+      <div class="podium"><div><em>7</em>勝</div><div><em>6</em>勝</div><div><em>5</em>勝</div><div><em>4</em>勝</div></div>
+      <p class="hint">ボスで勝つと2勝なので、最高は7勝</p>`;
+  }
+  renderNotes();
+}
+
+function renderNotes(){
+  const s = slides[si];
+  let list = s.k==="round" ? NOTES.round.concat(ROUNDS[s.i].boss?NOTES.boss:[]) : NOTES[s.k];
+  if (s.k==="round") list = [ROUNDS[s.i].note, ...list];
+  $("notes").innerHTML = `<h4>先生メモ</h4><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+
+function setKai(n){
+  KAI = n; ROUNDS = buildRounds(n);
+  picked = ROUNDS.map(()=>null); used = ROUNDS.map(()=>new Set());
+  try { history.replaceState(null, "", "#k"+n); } catch(e) {}
+  $("hdLeft").textContent = `活用バトル 助動詞編（前回：${LESSONS[n-1].p}）`;
+  render();
+}
+function next(){
+  const s = slides[si];
+  if (s.k==="round" && phase<3){ phase = phase===0 ? 1 : phase===1 ? 2 : 3; }
+  else if (si < slides.length-1){ si++; phase=0; }
+  render();
+}
+function back(){
+  const s = slides[si];
+  if (s.k==="round" && phase>0){ phase = phase===3 ? 2 : 0; }
+  else if (si>0){ si--; phase = slides[si].k==="round" ? 3 : 0; }
+  render();
+}
+function reroll(){ const s=slides[si]; if (s.k!=="round") return; pick(s.i,true); phase=2; render(); }
+
+$("bNext").onclick = next; $("bBack").onclick = back; $("bRoll").onclick = reroll;
+$("bNotes").onclick = ()=>{ $("notes").hidden = !$("notes").hidden; };
+document.addEventListener("keydown", e=>{
+  if ((e.key===" "&&e.target.tagName!=="BUTTON")||e.key==="ArrowRight"){ e.preventDefault(); next(); }
+  else if (e.key==="ArrowLeft"){ back(); }
+  else if (e.key==="r"||e.key==="R"){ reroll(); }
+  else if (e.key==="n"||e.key==="N"){ $("notes").hidden = !$("notes").hidden; }
+});
+$("hdLeft").textContent = `活用バトル 助動詞編（前回：${LESSONS[KAI-1].p}）`;
+render();
+</script>

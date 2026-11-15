@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活用バトル 動詞総復習</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* 教室のスクリーンに映す1枚もの。上に回戦の札、中央にお題を大きく、下に操作ボタン。プロジェクター向けに明るい和紙＋常磐色の単一テーマ */
+:root{
+  color-scheme: light;
+  --paper:#f3f1e8;      /* 和紙 */
+  --ink:#1d2a24;        /* 墨に緑を少し */
+  --tokiwa:#1f6f50;     /* 常磐色（動詞カルタと同じ） */
+  --tokiwa-deep:#164f3a;
+  --kin:#c8901c;        /* ボス回の金 */
+  --shu:#c2412d;        /* 正解の朱 */
+  --line:#cfd6cc;
+  --muted:#5b6b62;
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --f-kobun:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-text-size-adjust:100%;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;gap:12px;
+  background-image:radial-gradient(circle at 100% 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%),
+                   radial-gradient(circle at 0 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%);
+  background-size:120px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--muted);font-size:clamp(14px,1.6vw,22px)}
+.pips{display:flex;gap:6px}
+.pip{width:clamp(14px,1.6vw,22px);height:clamp(14px,1.6vw,22px);border-radius:50%;border:2px solid var(--tokiwa);background:transparent}
+.pip.done{background:var(--tokiwa)}
+.pip.now{background:var(--kin);border-color:var(--kin)}
+main{order:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:clamp(8px,1.6vh,22px);overflow:auto;padding-top:clamp(4px,1vh,16px)}
+.search{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);flex-wrap:wrap}
+.search .timer{font-size:clamp(56px,9vw,150px)}
+.odai{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,8vw,140px);line-height:1.1;color:var(--ink);text-wrap:balance}
+.odai.boss{color:var(--kin)}
+h1,h2{margin:0;text-wrap:balance}
+.big-title{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,9vw,150px);color:var(--tokiwa);line-height:1.05;letter-spacing:.04em}
+.sub{font-size:clamp(16px,2.4vw,36px);font-weight:700}
+.tag{display:inline-block;background:var(--tokiwa);color:#fff;font-weight:900;padding:.25em .9em;border-radius:999px;font-size:clamp(16px,2.2vw,32px);letter-spacing:.05em}
+.tag.boss{background:var(--kin)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);max-width:1300px;width:100%;text-align:left}
+.rule{background:#fff;border:2px solid var(--line);border-radius:14px;padding:clamp(12px,1.6vw,24px);display:flex;gap:14px;align-items:flex-start;min-width:0}
+.rule b.n{font-family:var(--f-display);font-weight:400;color:var(--tokiwa);font-size:clamp(28px,3.6vw,56px);line-height:1}
+.rule h3{margin:0 0 .25em;font-size:clamp(18px,2.3vw,34px)}
+.rule p{margin:0;font-size:clamp(14px,1.7vw,24px);line-height:1.6;color:var(--muted)}
+.round-no{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,9vw,150px);line-height:1;color:var(--tokiwa)}
+.round-no.boss{color:var(--kin)}
+.timer{font-family:var(--f-display);font-weight:400;font-size:clamp(64px,14vw,230px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.hot{color:var(--shu)}
+.count{font-family:var(--f-display);font-weight:400;font-size:clamp(100px,20vw,300px);line-height:1;color:var(--tokiwa);animation:pop .9s ease-out}
+@keyframes pop{from{transform:scale(1.5);opacity:.2}to{transform:scale(1);opacity:1}}
+.q-type{font-size:clamp(20px,3vw,48px);font-weight:900}
+.q-main{font-family:var(--f-kobun);font-weight:800;font-size:clamp(40px,8vw,140px);line-height:1.25;text-wrap:balance}
+.q-main .u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em;text-decoration-color:var(--shu)}
+.q-main.sentence{font-size:clamp(30px,5.6vw,96px)}
+.q-src{font-size:clamp(14px,1.6vw,22px);color:var(--muted)}
+.ans{font-family:var(--f-kobun);font-weight:800;font-size:clamp(40px,7.5vw,128px);color:var(--shu);line-height:1.2}
+.why{font-size:clamp(16px,2.2vw,34px);font-weight:700;max-width:1200px;line-height:1.6;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em}
+.answered .q-main{font-size:clamp(32px,5.5vw,96px)}
+.answered .q-main.sentence{font-size:clamp(24px,3.6vw,62px)}
+.answered .ans{font-size:clamp(34px,6vw,104px)}
+.answered .why{font-size:clamp(15px,1.9vw,30px)}
+.bar{width:min(900px,90%);height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tokiwa);width:0}
+.hint{font-size:clamp(15px,2vw,30px);font-weight:700;color:var(--muted)}
+.hint strong{color:var(--ink)}
+footer{order:1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--tokiwa);background:#fff;color:var(--tokiwa);cursor:pointer}
+button.main-btn{background:var(--tokiwa);color:#fff;min-width:160px}
+button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+.keys{font-size:14px;color:var(--muted)}
+.notes{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(120px + env(safe-area-inset-top,0px));width:min(460px,calc(100% - 24px));max-height:60%;overflow:auto;background:#fff;border:2px solid var(--tokiwa);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.7;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.notes h4{margin:0 0 6px;color:var(--tokiwa)}
+.notes ul{margin:0;padding-left:1.2em}
+.podium{display:flex;gap:clamp(10px,2vw,28px);flex-wrap:wrap;justify-content:center}
+.podium div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em;font-size:clamp(18px,2.6vw,40px);font-weight:900}
+.podium div em{font-style:normal;font-family:var(--f-display);font-weight:400;color:var(--kin);font-size:1.4em;margin-right:.2em}
+.rules.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px}
+.rules.four .rule{flex-direction:column;gap:6px}
+@media (max-width:1000px){.rules.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.rules.four{grid-template-columns:minmax(0,1fr)} .rules{grid-template-columns:minmax(0,1fr)} .keys{display:none}}
+@media (prefers-reduced-motion:reduce){.count{animation:none}}
+</style>
+
+<div class="app">
+  <header>
+    <span id="hdLeft">活用バトル 動詞総復習（九つの活用すべて）</span>
+    <span class="pips" id="pips" aria-label="回戦の進み"></span>
+  </header>
+  <main id="stage" aria-live="polite"></main>
+  <footer>
+    <button id="bBack" type="button">◀ もどる</button>
+    <button id="bNext" class="main-btn" type="button">すすむ ▶</button>
+    <button id="bRoll" type="button">別のお題</button>
+    <button id="bNotes" type="button">先生メモ</button>
+    <span class="keys">スペース・→ すすむ／← もどる／R 別のお題／N メモ</span>
+  </footer>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+const R = (w, r) => w + (r ? `<span style="font-size:.45em;font-family:var(--f-body)">（${r}）</span>` : "");
+
+const ROUNDS = [
+  { type:"何行・何活用？", demo:true, note:"例題。先生と代表の生徒1人が前で実演する（勝ち数には入れない）。",
+    pool:[
+      {q:"死ぬ", r:"しぬ", a:"ナ行変格活用", w:"な・に・ぬ・ぬる・ぬれ・ね。ナ変は「死ぬ・往ぬ（去ぬ）」の2語だけ。四段に見えるので注意。"},
+    ]},
+  { type:"何行・何活用？", note:"九つの活用すべてから。まず変格・一段の語かを確かめ、ちがえば「ず」をつけて見分ける。",
+    pool:[
+      {q:"思ふ", r:"おもふ", a:"ハ行四段活用", w:"「思はず」でア段なので四段。は・ひ・ふ… ＝ ハ行。"},
+      {q:"待つ", r:"まつ", a:"タ行四段活用", w:"「待たず」でア段なので四段。た・ち・つ… ＝ タ行。"},
+      {q:"着る", r:"きる", a:"カ行上一段活用", w:"上一段は「ひいきにみゐる」。き・き・きる… ＝ カ行。"},
+      {q:"似る", r:"にる", a:"ナ行上一段活用", w:"上一段は「ひいきにみゐる」。に・に・にる… ＝ ナ行。"},
+      {q:"起く", r:"おく", a:"カ行上二段活用", w:"「起きず」でイ段なので上二段。き・き・く… ＝ カ行。"},
+      {q:"落つ", r:"おつ", a:"タ行上二段活用", w:"「落ちず」でイ段なので上二段。ち・ち・つ… ＝ タ行。"},
+      {q:"蹴る", r:"ける", a:"カ行下一段活用", w:"下一段は「蹴る」1語だけ。け・け・ける… ＝ カ行。"},
+      {q:"受く", r:"うく", a:"カ行下二段活用", w:"「受けず」でエ段なので下二段。け・け・く… ＝ カ行。"},
+      {q:"求む", r:"もとむ", a:"マ行下二段活用", w:"「求めず」でエ段なので下二段。め・め・む… ＝ マ行。"},
+      {q:"来", r:"く", a:"カ行変格活用", w:"カ変は「来」1語だけ。こ・き・く・くる・くれ・こ（こよ）。"},
+      {q:"す", r:"す", a:"サ行変格活用", w:"サ変は「す・おはす」。せ・し・す・する・すれ・せよ。"},
+      {q:"往ぬ", r:"いぬ", a:"ナ行変格活用", w:"ナ変は「死ぬ・往ぬ（去ぬ）」の2語だけ。"},
+      {q:"あり", r:"あり", a:"ラ行変格活用", w:"ラ変は「あり・をり・はべり・いまそかり」。終止形が「り」で終わる。"},
+      {q:"侍り", r:"はべり", a:"ラ行変格活用", w:"終止形が「り」で終わるのはラ変。ら・り・り・る・れ・れ。"},
+    ]},
+  { type:"何行・何活用？", note:"見分けにくい語・行をまちがえやすい語を集めた回。ア行・ヤ行・ワ行、変格のまぎれに注意。",
+    pool:[
+      {q:"居り", r:"をり", a:"ラ行変格活用", w:"終止形が「り」なのでラ変。「居る（ゐる・上一段）」とは別の語。"},
+      {q:"居る", r:"ゐる", a:"ワ行上一段活用", w:"「ゐ」はワ行。ひいきに「み・ゐ」る。"},
+      {q:"射る", r:"いる", a:"ヤ行上一段活用", w:"「射る」はヤ行。ア行ではない。"},
+      {q:"得", r:"う", a:"ア行下二段活用", w:"え・え・う・うる・うれ・えよ。ア行で活用するのは「得・心得」だけ。"},
+      {q:"経", r:"ふ", a:"ハ行下二段活用", w:"へ・へ・ふ・ふる・ふれ・へよ。1字の動詞。"},
+      {q:"寝", r:"ぬ", a:"ナ行下二段活用", w:"ね・ね・ぬ・ぬる・ぬれ・ねよ。「死ぬ・往ぬ（ナ変）」とまちがえない。"},
+      {q:"植う", r:"うう", a:"ワ行下二段活用", w:"ゑ・ゑ・う・うる・うれ・ゑよ。「ゑ」はワ行。"},
+      {q:"老ゆ", r:"おゆ", a:"ヤ行上二段活用", w:"「老いず」でイ段なので上二段。「ゆ」があるのでヤ行。"},
+      {q:"報ゆ", r:"むくゆ", a:"ヤ行上二段活用", w:"「報いず」でイ段なので上二段。「ゆ」があるのでヤ行。"},
+      {q:"恨む", r:"うらむ", a:"マ行上二段活用", w:"「恨みず」でイ段なので上二段。今のことばの「恨まない」につられない。"},
+      {q:"おはす", r:"おはす", a:"サ行変格活用", w:"サ変は「す・おはす」。「いらっしゃる」の意味。"},
+      {q:"いまそかり", r:"いまそかり", a:"ラ行変格活用", w:"ラ変の4語「あり・をり・はべり・いまそかり」の1つ。"},
+    ]},
+  { type:"指定の活用形を言え！", note:"語と活用形を見て、その形を言う。変格の活用表がねらい。",
+    pool:[
+      {q:"来 ▶ 命令形", a:"来（こ）・来よ（こよ）", w:"カ変：こ・き・く・くる・くれ・こ（こよ）"},
+      {q:"来 ▶ 連用形", a:"来（き）", w:"カ変：こ・き・く・くる・くれ・こ（こよ）"},
+      {q:"す ▶ 已然形", a:"すれ", w:"サ変：せ・し・す・する・すれ・せよ"},
+      {q:"す ▶ 未然形", a:"せ", w:"サ変：せ・し・す・する・すれ・せよ"},
+      {q:"死ぬ ▶ 連体形", a:"死ぬる", w:"ナ変：な・に・ぬ・ぬる・ぬれ・ね"},
+      {q:"往ぬ ▶ 命令形", a:"往ね", w:"ナ変：な・に・ぬ・ぬる・ぬれ・ね"},
+      {q:"あり ▶ 連体形", a:"ある", w:"ラ変：ら・り・り・る・れ・れ"},
+      {q:"侍り ▶ 終止形", a:"侍り", w:"ラ変：ら・り・り・る・れ・れ。終止形も「り」。"},
+      {q:"着る ▶ 未然形", a:"着（き）", w:"上一段：き・き・きる・きる・きれ・きよ"},
+      {q:"蹴る ▶ 連用形", a:"蹴（け）", w:"下一段：け・け・ける・ける・けれ・けよ"},
+      {q:"恨む ▶ 連体形", a:"恨むる", w:"上二段：み・み・む・むる・むれ・みよ"},
+      {q:"植う ▶ 命令形", a:"植ゑよ", w:"ワ行下二段：ゑ・ゑ・う・うる・うれ・ゑよ"},
+    ]},
+  { type:"傍線部の活用形は？", note:"中学校の教科書の古文から。下に続く語を見る。", sentence:true,
+    pool:[
+      {q:"今は昔、竹取の翁といふもの<span class=u>あり</span>けり", src:"竹取物語", a:"連用形", w:"「けり」は連用形につく。「あり」はラ変。"},
+      {q:"あやしがりて寄りて<span class=u>見る</span>に", src:"竹取物語", a:"連体形", w:"ここの「に」は連体形につく。「見る」はマ行上一段。"},
+      {q:"三寸ばかりなる人、いとうつくしうて<span class=u>ゐ</span>たり", src:"竹取物語", a:"連用形", w:"「たり」は連用形につく。「ゐる」はワ行上一段。"},
+      {q:"古人も多く旅に<span class=u>死せ</span>るあり", src:"おくのほそ道", a:"未然形", w:"「死す」はサ変。サ変に「り」がつくときは未然形「せ」。"},
+      {q:"<span class=u>行きかふ</span>年もまた旅人なり", src:"おくのほそ道", a:"連体形", w:"下が「年」（体言）。「行きかふ」はハ行四段。"},
+      {q:"ゆく河の流れは<span class=u>絶え</span>ずして", src:"方丈記", a:"未然形", w:"「ず」は未然形につく。「絶ゆ」はヤ行下二段。"},
+      {q:"たけき者もつひには<span class=u>滅び</span>ぬ", src:"平家物語", a:"連用形", w:"完了の「ぬ」は連用形につく。「滅ぶ」はバ行上二段。"},
+      {q:"祇園精舎の鐘の声、諸行無常の響き<span class=u>あり</span>", src:"平家物語", a:"終止形", w:"文がここで切れる。ラ変の終止形は「り」。"},
+      {q:"やうやう白く<span class=u>なりゆく</span>山ぎは", src:"枕草子", a:"連体形", w:"下が「山ぎは」（体言）。"},
+    ]},
+  { type:"仲間はずれはどれ？", note:"4つのうち、活用の種類がひとつだけちがう語を言う。",
+    pool:[
+      {q:"書く・読む・死ぬ・思ふ", a:"死ぬ", w:"死ぬだけナ変。ほかは四段。"},
+      {q:"あり・居り・侍り・見る", a:"見る", w:"見るだけ上一段。ほかはラ変。"},
+      {q:"着る・似る・射る・蹴る", a:"蹴る", w:"蹴るだけ下一段。ほかは上一段。"},
+      {q:"起く・落つ・恨む・受く", a:"受く", w:"受くだけ下二段。ほかは上二段。"},
+      {q:"植う・飢う・据う・居る", a:"居る", w:"居る（ゐる）だけ上一段。ほかはワ行下二段。"},
+      {q:"老ゆ・悔ゆ・報ゆ・見ゆ", a:"見ゆ", w:"見ゆだけ下二段。ほかはヤ行上二段。"},
+      {q:"寝・経・得・往ぬ", a:"往ぬ", w:"往ぬだけナ変。ほかは下二段。"},
+    ]},
+  { type:"ボス問題　2勝ぶん！", boss:true, note:"最終戦は勝つと2勝。逆転のチャンス。",
+    pool:[
+      {q:"来＋ず ＝ ？", a:"来ず（こず）", w:"「ず」は未然形につく。カ変の未然形は「こ」。"},
+      {q:"来＋けり ＝ ？", a:"来けり（きけり）", w:"「けり」は連用形につく。カ変の連用形は「き」。"},
+      {q:"す＋ども ＝ ？", a:"すれども", w:"「ども」は已然形につく。サ変の已然形は「すれ」。"},
+      {q:"死ぬ＋とき ＝ ？", a:"死ぬるとき", w:"体言の前は連体形。ナ変の連体形は「ぬる」。"},
+      {q:"往ぬ＋ば（〜ので） ＝ ？", a:"往ぬれば", w:"「〜ので」の「ば」は已然形につく。ナ変の已然形は「ぬれ」。"},
+      {q:"蹴る＋たり ＝ ？", a:"蹴たり（けたり）", w:"「たり」は連用形につく。下一段の連用形は「け」。"},
+      {q:"恨む＋ども ＝ ？", a:"恨むれども", w:"上二段の已然形は「むれ」。「恨めども」はまちがい。"},
+      {q:"変格活用を4種類、1語ずつ言え", a:"来（カ変）・す（サ変）・死ぬ（ナ変）・あり（ラ変）", w:"先に4つ言い切った人の勝ち。サ変は「おはす」、ナ変は「往ぬ」、ラ変は「をり・はべり」でもよい。"},
+      {q:"上一段の動詞を4つ言え", a:"着る・似る・見る・射る・居る・干る・煮る・用ゐる など", w:"「ひいきにみゐる」で思い出す。先に4つ言い切った人の勝ち。"},
+    ]},
+];
+
+const SEARCH_SEC = 10;
+const NOTES = {
+  title:["所要 約7分：説明1分＋例題40秒＋6回戦×約50秒。時間が押したら4回戦（傍線部）を飛ばす。","1回戦の流れ：相手さがし10秒 → 3・2・1 → お題 → 答え合わせ。","全員起立してから始める。机の間を歩けるよう、いすは入れておく。"],
+  rules:["「パン！」をしてから答えるのがコツ。だれが先かがはっきりして、もめない。","勝ち数は指で。相手さがしのとき、その指を見せ合って同じ勝ち数の人と組むと実力が近い相手になり、最後まで接戦になる。","相手が見つからない人は手を挙げる→先生が組ませる。奇数なら先生も参戦。"],
+  round:["10秒たっても組めない人は手を挙げさせて、先生が近くの人と組ませる。","お題を出したら黙って様子を見る。答えは5〜8秒たってから出す。","答えのあと、負けた人に「なんで？」と聞いて勝った人が一言説明する（3秒でよい）。"],
+  demo:["代表の生徒を1人前に呼び、先生と向かい合う。わざと先生がまちがえて「パン！ナ行四段！」→生徒に権利、を見せると、ルール2が一度で伝わる。","答えのあと、勝った側が「なんで？」に一言で答えるところまで実演する。","ここまで約40秒。終わったら「では1回戦、相手をさがして！」。"],
+  boss:["「ここまで負け越しの人もまだ逆転できるよ」と言ってから出すと盛り上がる。"],
+  result:["勝ち数を指で上げたまま、7勝→6勝→…の順に立たせて拍手。（例題は数えない）","全勝者に「いちばん手ごわかった問題は？」と聞く。","座ってから、まちがいの多かった活用だけ板書で1つ確認して本題へ。"],
+};
+
+// slide list: title, rules, rounds..., result
+const slides = [{k:"title"},{k:"rules"}, ...ROUNDS.map((r,i)=>({k:"round",i})), {k:"result"}];
+let si = 0, phase = 0, timerId = null, picked = ROUNDS.map(()=>null), used = ROUNDS.map(()=>new Set());
+const $ = id => document.getElementById(id);
+
+function pick(i, force){
+  if (picked[i] !== null && !force) return;
+  const n = ROUNDS[i].pool.length;
+  if (used[i].size >= n) used[i].clear();
+  let k; do { k = Math.floor(Math.random()*n); } while (used[i].has(k) || (n>1 && k===picked[i]));
+  used[i].add(k); picked[i] = k;
+}
+
+function clearTimer(){ if (timerId){ clearInterval(timerId); clearTimeout(timerId); timerId=null; } }
+
+function pips(){
+  const cur = slides[si];
+  $("pips").innerHTML = ROUNDS.map((r,i)=>{
+    if (r.demo) return "";
+    let c = "pip";
+    if (cur.k==="result" || (cur.k==="round" && i < cur.i)) c += " done";
+    if (cur.k==="round" && i===cur.i) c += " now";
+    return `<span class="${c}" title="${i}回戦"></span>`;
+  }).join("");
+}
+
+function render(){
+  clearTimer();
+  const s = slides[si], st = $("stage");
+  st.classList.remove("answered");
+  $("bRoll").hidden = !(s.k==="round" && phase>=2);
+  $("bBack").disabled = si===0 && phase===0;
+  pips();
+  if (s.k==="title"){
+    st.innerHTML = `<span class="tag">授業はじめの5分</span>
+      <h1 class="big-title">活用バトル</h1>
+      <p class="sub">立って・歩いて・<strong style="color:var(--tokiwa)">毎回ちがう相手</strong>と 6回戦</p>
+      <p class="hint">動詞の総復習　四段・上一段・上二段・下一段・下二段・カ変・サ変・ナ変・ラ変</p>`;
+  } else if (s.k==="rules"){
+    st.innerHTML = `<h2 class="sub">ルールは4つだけ</h2>
+      <div class="rules">
+        <div class="rule"><b class="n">1</b><div><h3>まだ戦っていない人と組む</h3><p>10秒で相手を見つけ、「よろしく！」でグータッチ。</p></div></div>
+        <div class="rule"><b class="n">2</b><div><h3>「パン！」と手をたたいてから答える</h3><p>先にたたいた人に答える権利。まちがえたら相手に権利が移る。</p></div></div>
+        <div class="rule"><b class="n">3</b><div><h3>正解で1勝</h3><p>どちらも答えられない・同時なら、じゃんけんで決める。</p></div></div>
+        <div class="rule"><b class="n">4</b><div><h3>勝ち数は指で数える</h3><p>相手さがしのとき指を見せて、<strong>同じ勝ち数の人</strong>をさがそう。</p></div></div>
+      </div>`;
+  } else if (s.k==="round"){
+    const r = ROUNDS[s.i]; pick(s.i); const q = r.pool[picked[s.i]];
+    const no = r.demo ? "例題" : `${s.i}回戦`;
+    const label = `<span class="tag ${r.boss?'boss':''}">${no}　${r.type}</span>`;
+    if (phase===0 && r.demo){
+      st.innerHTML = `<div class="round-no">例題</div>
+        <p class="sub">まず先生と代表の人で やってみせます</p>
+        <div class="rules four">
+          <div class="rule"><b class="n">1</b><div><h3>「よろしく！」でグータッチ</h3><p>本番では10秒で、まだ戦っていない人をさがす。</p></div></div>
+          <div class="rule"><b class="n">2</b><div><h3>3・2・1でお題が出る</h3><p>お題は「何行・何活用？」。</p></div></div>
+          <div class="rule"><b class="n">3</b><div><h3>「パン！」してから答える</h3><p>まちがえたら相手に答える権利が移る。</p></div></div>
+          <div class="rule"><b class="n">4</b><div><h3>勝った人は指を1本</h3><p>例題は勝ち数に入れない。</p></div></div>
+        </div>`;
+    } else if (phase===0){
+      st.innerHTML = `<span class="tag ${r.boss?'boss':''}">${no}${s.i===ROUNDS.length-1?'　最終戦':''}　つぎのお題</span>
+        <div class="odai ${r.boss?'boss':''}">${r.type}</div>
+        <div class="search"><div class="timer" id="tm">${SEARCH_SEC}</div>
+          <div style="text-align:left"><p class="sub" style="margin:0">まだ戦っていない人をさがせ！</p>
+          <p class="hint" style="margin:.3em 0 0">勝ち数の指を見せて、<strong>同じ数の人</strong>と組もう</p></div></div>`;
+      let t = SEARCH_SEC;
+      timerId = setInterval(()=>{ t--; const el=$("tm"); if(!el) return clearTimer();
+        el.textContent = t>0 ? t : "組んだ？"; el.classList.toggle("hot", t<=3);
+        if (t<=0) clearTimer(); }, 1000);
+    } else if (phase===1){
+      let n = 3; st.innerHTML = `${label}<div class="count" id="ct">${n}</div>`;
+      timerId = setInterval(()=>{ n--; if (n<=0){ clearTimer(); phase=2; render(); return; }
+        const el=$("ct"); el.textContent=n; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; }, 800);
+    } else {
+      const qHtml = `<div class="q-main ${r.sentence?'sentence':''}">${r.sentence?q.q:R(q.q,q.r)}</div>${q.src?`<p class="q-src">『${q.src}』</p>`:""}`;
+      if (phase===2){
+        st.innerHTML = `${label}${qHtml}<div class="bar"><i id="br"></i></div><p class="hint">パン！してから答えよう</p>`;
+        const br=$("br"); br.style.transition="none"; br.style.width="0";
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ br.style.transition="width 8s linear"; br.style.width="100%"; }));
+      } else {
+        st.classList.add("answered");
+        st.innerHTML = `${label}${qHtml}<div class="ans">${q.a}</div><div class="why">${q.w}</div>
+          <p class="hint">${r.demo?'例題はここまで。本番は勝った人が指を1本ふやす':`勝った人は指を${r.boss?'<strong>2本</strong>':'1本'}ふやす`}</p>`;
+      }
+    }
+  } else {
+    st.innerHTML = `<h2 class="big-title" style="font-size:clamp(40px,7vw,120px)">結果発表</h2>
+      <p class="sub">指で勝ち数を上げたまま、呼ばれたら起立！</p>
+      <div class="podium"><div><em>7</em>勝</div><div><em>6</em>勝</div><div><em>5</em>勝</div><div><em>4</em>勝</div></div>
+      <p class="hint">ボスで勝つと2勝なので、最高は7勝</p>`;
+  }
+  renderNotes();
+}
+
+function renderNotes(){
+  const s = slides[si];
+  let list = s.k==="round" ? (ROUNDS[s.i].demo ? NOTES.demo : NOTES.round.concat(ROUNDS[s.i].boss?NOTES.boss:[])) : NOTES[s.k];
+  if (s.k==="round") list = [ROUNDS[s.i].note, ...list];
+  $("notes").innerHTML = `<h4>先生メモ</h4><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+
+function next(){
+  const s = slides[si];
+  if (s.k==="round" && phase<3){ phase = phase===0 ? 1 : phase===1 ? 2 : 3; }
+  else if (si < slides.length-1){ si++; phase=0; }
+  render();
+}
+function back(){
+  const s = slides[si];
+  if (s.k==="round" && phase>0){ phase = phase===3 ? 2 : 0; }
+  else if (si>0){ si--; phase = slides[si].k==="round" ? 3 : 0; }
+  render();
+}
+function reroll(){ const s=slides[si]; if (s.k!=="round") return; pick(s.i,true); phase=2; render(); }
+
+$("bNext").onclick = next; $("bBack").onclick = back; $("bRoll").onclick = reroll;
+$("bNotes").onclick = ()=>{ $("notes").hidden = !$("notes").hidden; };
+document.addEventListener("keydown", e=>{
+  if ((e.key===" "&&e.target.tagName!=="BUTTON")||e.key==="ArrowRight"){ e.preventDefault(); next(); }
+  else if (e.key==="ArrowLeft"){ back(); }
+  else if (e.key==="r"||e.key==="R"){ reroll(); }
+  else if (e.key==="n"||e.key==="N"){ $("notes").hidden = !$("notes").hidden; }
+});
+render();
+</script>

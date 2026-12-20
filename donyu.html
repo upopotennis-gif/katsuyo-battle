@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活用バトル 助動詞編 導入・まとめ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* 教室のスクリーンに映す1枚もの。「活用バトル 助動詞編」と同じ和紙＋常磐色。上に操作ボタン、中央にお題 */
+:root{
+  color-scheme: light;
+  --paper:#f3f1e8; --ink:#1d2a24; --tokiwa:#1f6f50; --kin:#c8901c; --shu:#c2412d; --ai:#2f5d8a; --line:#cfd6cc; --muted:#5b6b62;
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --f-kobun:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-text-size-adjust:100%;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:12px 16px;gap:12px;
+  background-image:radial-gradient(circle at 100% 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%),
+                   radial-gradient(circle at 0 120%, transparent 38%, rgba(31,111,80,.06) 39%, rgba(31,111,80,.06) 42%, transparent 43%);
+  background-size:120px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--muted);font-size:clamp(14px,1.6vw,22px)}
+.pips{display:flex;gap:6px}
+.pip{width:clamp(14px,1.6vw,22px);height:clamp(14px,1.6vw,22px);border-radius:50%;border:2px solid var(--tokiwa);background:transparent}
+.pip.done{background:var(--tokiwa)}
+.pip.now{background:var(--kin);border-color:var(--kin)}
+main{order:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:clamp(8px,1.6vh,22px);overflow:auto;padding-top:clamp(4px,1vh,16px)}
+h1,h2{margin:0;text-wrap:balance}
+.big-title{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,6vw,100px);color:var(--tokiwa);line-height:1.05;letter-spacing:.04em}
+.sub{font-size:clamp(16px,2.4vw,36px);font-weight:700;margin:0}
+.tag{display:inline-block;background:var(--tokiwa);color:#fff;font-weight:900;padding:.25em .9em;border-radius:999px;font-size:clamp(16px,2.2vw,32px);letter-spacing:.05em}
+.tag.b{background:var(--ai)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;max-width:1200px;width:100%}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;text-align:left}
+.unit span{font-weight:900;font-size:clamp(15px,1.7vw,24px);line-height:1.3}
+.unit button{min-width:64px;min-height:48px;font-size:clamp(16px,1.7vw,24px);padding:0 12px}
+.unit button[aria-pressed="true"]{background:var(--tokiwa);color:#fff}
+.unit button.b[aria-pressed="true"]{background:var(--ai);border-color:var(--ai)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);max-width:1300px;width:100%;text-align:left}
+.rule{background:#fff;border:2px solid var(--line);border-radius:14px;padding:clamp(12px,1.6vw,24px);display:flex;gap:14px;align-items:flex-start;min-width:0}
+.rule b.n{font-family:var(--f-display);font-weight:400;color:var(--tokiwa);font-size:clamp(28px,3.6vw,56px);line-height:1}
+.rule h3{margin:0 0 .25em;font-size:clamp(18px,2.3vw,34px)}
+.rule p{margin:0;font-size:clamp(14px,1.7vw,24px);line-height:1.6;color:var(--muted)}
+.round-no{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,9vw,150px);line-height:1;color:var(--tokiwa)}
+.search{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);flex-wrap:wrap}
+.timer{font-family:var(--f-display);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.hot{color:var(--shu)}
+.count{font-family:var(--f-display);font-weight:400;font-size:clamp(100px,20vw,300px);line-height:1;color:var(--tokiwa);animation:pop .9s ease-out}
+@keyframes pop{from{transform:scale(1.5);opacity:.2}to{transform:scale(1);opacity:1}}
+.q-main{font-family:var(--f-kobun);font-weight:800;font-size:clamp(30px,5.6vw,96px);line-height:1.3;text-wrap:balance}
+.q-main .u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em;text-decoration-color:var(--shu)}
+.q-sub{font-size:clamp(20px,3vw,48px);font-weight:900;margin:0}
+.ans{font-family:var(--f-kobun);font-weight:800;font-size:clamp(34px,6vw,104px);color:var(--shu);line-height:1.2}
+.ans.long{font-size:clamp(24px,3.8vw,64px)}
+.why{font-size:clamp(15px,1.9vw,30px);font-weight:700;max-width:1200px;line-height:1.6;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em}
+.answered .q-main{font-size:clamp(24px,3.6vw,62px)}
+.answered .q-sub{font-size:clamp(16px,2.2vw,34px)}
+main.answered{gap:clamp(4px,.9vh,12px)}
+.bar{width:min(900px,90%);height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tokiwa);width:0}
+.hint{font-size:clamp(15px,2vw,30px);font-weight:700;color:var(--muted);margin:0}
+.hint strong{color:var(--ink)}
+footer{order:1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--tokiwa);background:#fff;color:var(--tokiwa);cursor:pointer}
+button.main-btn{background:var(--tokiwa);color:#fff;min-width:160px}
+button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.keys{font-size:14px;color:var(--muted)}
+.notes{position:fixed;right:12px;top:120px;width:min(460px,calc(100% - 24px));max-height:60%;overflow:auto;background:#fff;border:2px solid var(--tokiwa);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.7;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.notes h4{margin:0 0 6px;color:var(--tokiwa)}
+.notes ul{margin:0;padding-left:1.2em}
+.podium{display:flex;gap:clamp(10px,2vw,28px);flex-wrap:wrap;justify-content:center}
+.podium div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.5em 1em;font-size:clamp(18px,2.6vw,40px);font-weight:900}
+.podium div em{font-style:normal;font-family:var(--f-display);font-weight:400;color:var(--kin);font-size:1.4em;margin-right:.2em}
+@media (max-width:700px){.pick,.rules{grid-template-columns:minmax(0,1fr)} .keys{display:none}}
+@media (prefers-reduced-motion:reduce){.count{animation:none}}
+</style>
+
+<div class="app">
+  <header>
+    <span id="hdLeft">活用バトル 助動詞編 導入・まとめ</span>
+    <span class="pips" id="pips" aria-label="回戦の進み"></span>
+  </header>
+  <main id="stage" aria-live="polite"></main>
+  <footer>
+    <button id="bBack" type="button">◀ もどる</button>
+    <button id="bNext" class="main-btn" type="button">すすむ ▶</button>
+    <button id="bNotes" type="button">先生メモ</button>
+    <span class="keys">スペース・→ すすむ／← もどる／N メモ</span>
+  </footer>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+// 学習冊子③の6単元 × Ａ（接続・活用表・意味を学んだあと）／Ｂ（演習問題まで終えたあと）。各5問で、問題は決まっている
+const SETS = [{"unit": "第一回　打消「ず」", "key": "ず", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "qs": [{"q": "「見る」は何行何活用？", "sub": "", "a": "マ行上一段活用", "w": ""}, {"q": "「おぼゆ」は何行何活用？", "sub": "", "a": "ヤ行下二段活用", "w": ""}, {"q": "「ず」は何形につく？", "sub": "", "a": "未然形", "w": ""}, {"q": "「ず」の連体形は？", "sub": "", "a": "ぬ", "w": ""}, {"q": "「ず」の意味は？", "sub": "", "a": "打消", "w": "〜ない"}]}, {"unit": "第一回　打消「ず」", "key": "ず", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「す」（する）は何行何活用？", "sub": "", "a": "サ行変格活用", "w": ""}, {"q": "「定まる」＋「ず」＝？", "sub": "", "a": "定まらず", "w": ""}, {"q": "「山までは見<span class=u>ず</span>。」", "sub": "傍線部の活用形", "a": "終止形", "w": ""}, {"q": "「目に見え<span class=u>ぬ</span>鬼神」", "sub": "傍線部の活用形", "a": "連体形", "w": "下が体言"}, {"q": "「音も<span class=u>せ</span>ず、」", "sub": "傍線部は何形？", "a": "未然形", "w": "サ変「す」"}]}, {"unit": "第二回　過去「き」「けり」", "key": "き・けり", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "qs": [{"q": "「詣づ」は何行何活用？", "sub": "", "a": "ダ行下二段活用", "w": ""}, {"q": "「ず」の已然形は？", "sub": "", "a": "ね", "w": ""}, {"q": "「き」「けり」は何形につく？", "sub": "", "a": "連用形", "w": ""}, {"q": "「き」の連体形は？", "sub": "", "a": "し", "w": ""}, {"q": "「けり」の意味を二つ", "sub": "", "a": "過去・詠嘆", "w": ""}]}, {"unit": "第二回　過去「き」「けり」", "key": "き・けり", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「おはす」は何行何活用？", "sub": "", "a": "サ行変格活用", "w": ""}, {"q": "「言ふ」＋「けり」＝？", "sub": "", "a": "言ひけり", "w": ""}, {"q": "「聞き<span class=u>し</span>にも過ぎて」", "sub": "傍線部の基本形と活用形", "a": "き・連体形", "w": ""}, {"q": "「尊くこそおはし<span class=u>けれ</span>。」", "sub": "傍線部は何形？　なぜ？", "a": "已然形。「こそ」の係り結び", "w": ""}, {"q": "和歌「花も紅葉もなかり<span class=u>けり</span>」", "sub": "傍線部の意味", "a": "詠嘆", "w": ""}]}, {"unit": "第三回　完了「つ」「ぬ」「たり」「り」", "key": "つ・ぬ・たり・り", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "qs": [{"q": "「死ぬ」は何行何活用？", "sub": "", "a": "ナ行変格活用", "w": ""}, {"q": "「き」の已然形は？", "sub": "", "a": "しか", "w": ""}, {"q": "「つ」「ぬ」「たり」は何形につく？", "sub": "", "a": "連用形", "w": ""}, {"q": "「り」は何につく？", "sub": "", "a": "サ変の未然形・四段の已然形", "w": "サ未四已"}, {"q": "「たり」「り」にあって「つ」「ぬ」にない意味は？", "sub": "", "a": "存続", "w": "〜ている"}]}, {"unit": "第三回　完了「つ」「ぬ」「たり」「り」", "key": "つ・ぬ・たり・り", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「射る」は何行何活用？", "sub": "", "a": "ヤ行上一段活用", "w": ""}, {"q": "「死す」は何行何活用？", "sub": "", "a": "サ行変格活用", "w": ""}, {"q": "「月傾き<span class=u>ぬ</span>」", "sub": "傍線部は完了？　打消？　なぜ？", "a": "完了。上の「傾き」が連用形", "w": ""}, {"q": "「花の木ども<span class=u>立て</span>り。」", "sub": "傍線部は何形？", "a": "已然形", "w": "四段の已然形＋り"}, {"q": "「とく破り<span class=u>て</span>む。」", "sub": "傍線部の基本形と意味", "a": "つ・強意", "w": ""}]}, {"unit": "第四回　推量「む」", "key": "む", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "qs": [{"q": "「あり」は何行何活用？", "sub": "", "a": "ラ行変格活用", "w": ""}, {"q": "「ぬ」（完了）の連体形は？", "sub": "", "a": "ぬる", "w": ""}, {"q": "「む」は何形につく？", "sub": "", "a": "未然形", "w": ""}, {"q": "主語が一人称（私）のときの「む」の意味は？", "sub": "", "a": "意志", "w": ""}, {"q": "主語が三人称のときの「む」の意味は？", "sub": "", "a": "推量", "w": ""}]}, {"unit": "第四回　推量「む」", "key": "む", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「す」（する）は何行何活用？", "sub": "", "a": "サ行変格活用", "w": ""}, {"q": "「行く」＋「む」＝？", "sub": "", "a": "行かむ", "w": ""}, {"q": "「深き故あら<span class=u>ん</span>。」", "sub": "傍線部の意味", "a": "推量", "w": "主語は「故」＝三人称"}, {"q": "「兼平はこの敵防き候は<span class=u>ん</span>。」（兼平の言葉）　傍線部の意味", "sub": "", "a": "意志", "w": "主語は自分"}, {"q": "「いざ、かいもちひ<span class=u>せ</span>む。」", "sub": "傍線部は何形？", "a": "未然形", "w": "サ変「す」"}]}, {"unit": "第五回　「る・らる」「す・さす」", "key": "る・らる・す・さす", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "qs": [{"q": "「ほむ」は何行何活用？", "sub": "", "a": "マ行下二段活用", "w": ""}, {"q": "「む」の已然形は？", "sub": "", "a": "め", "w": ""}, {"q": "「る」「らる」「す」「さす」は何形につく？", "sub": "", "a": "未然形", "w": ""}, {"q": "四段・ナ変・ラ変の未然形につくのは「る」と「らる」のどちら？", "sub": "", "a": "る", "w": ""}, {"q": "「す」「さす」の意味を二つ", "sub": "", "a": "使役・尊敬", "w": ""}]}, {"unit": "第五回　「る・らる」「す・さす」", "key": "る・らる・す・さす", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「もむ」は何行何活用？", "sub": "", "a": "マ行四段活用", "w": ""}, {"q": "「さそふ」＋「る」＝？", "sub": "", "a": "さそはる", "w": ""}, {"q": "「舅にほめ<span class=u>らるる</span>婿。」", "sub": "傍線部の基本形と活用形", "a": "らる・連体形", "w": ""}, {"q": "「風の音にぞおどろか<span class=u>れ</span>ぬる」", "sub": "傍線部の意味", "a": "自発", "w": ""}, {"q": "「あの扇の真ん中射<span class=u>させ</span>て」", "sub": "傍線部の意味", "a": "使役", "w": ""}]}, {"unit": "第六回　「ず」の補助活用", "key": "ずの補助活用", "kind": "Ａ", "when": "活用表と使い方を学んだあと", "qs": [{"q": "ラ変「あり」の活用（未然形から順に）", "sub": "", "a": "ら・り・り・る・れ・れ", "w": ""}, {"q": "「る」（受身）の連用形は？", "sub": "", "a": "れ", "w": ""}, {"q": "「ず」の補助活用は、何という動詞と同じ並び？", "sub": "", "a": "あり", "w": "ラ変"}, {"q": "補助活用の未然形と連用形は？", "sub": "", "a": "ざら・ざり", "w": ""}, {"q": "補助活用は、下に何が続くときに使う？", "sub": "", "a": "助動詞", "w": ""}]}, {"unit": "第六回　「ず」の補助活用", "key": "ずの補助活用", "kind": "Ｂ", "when": "演習問題まで終えたあと", "qs": [{"q": "「拝む」は何行何活用？", "sub": "", "a": "マ行四段活用", "w": ""}, {"q": "「寝」（ぬ）は何行何活用？", "sub": "", "a": "ナ行下二段活用", "w": ""}, {"q": "「石清水を拝ま<span class=u>ざり</span>ければ、」", "sub": "傍線部の活用形", "a": "連用形", "w": "下が「けり」"}, {"q": "「寝<span class=u>ざら</span>むも」", "sub": "傍線部の活用形", "a": "未然形", "w": "下が「む」"}, {"q": "「巴は討た<span class=u>れ</span>ざりけり。」", "sub": "傍線部の意味", "a": "受身", "w": ""}]}];
+const SEARCH_SEC = 10;
+const NOTES = {
+  title:["最初に単元と、Ａ（接続・活用表・意味を学んだあと）かＢ（演習問題まで終えたあと）を選ぶ。選んだセットはURLの末尾（#s1〜#s12）にも残る。","所要 約5分：説明30秒＋5回戦×約50秒。問題は「5問テスト」と対になる5問。","Ａは1・2回戦が前の単元の復習、3〜5回戦がその単元。"],
+  rules:["「パン！」をしてから答えるのがコツ。だれが先かがはっきりして、もめない。","勝ち数は指で。同じ勝ち数の人と組むと、最後まで接戦になる。","相手が見つからない人は手を挙げる→先生が組ませる。奇数なら先生も参戦。"],
+  round:["お題を出したら黙って様子を見る。答えは5〜8秒たってから出す。","答えのあと、負けた人に「なんで？」と聞いて勝った人が一言説明する（3秒でよい）。"],
+  result:["勝ち数を指で上げたまま、5勝→4勝→…の順に立たせて拍手。","まちがいの多かった問題を1つだけ板書で確認してから、今日の内容へ。"],
+};
+let SI = (()=>{ const m = location.hash.match(/^#s(\d+)$/); const n = m ? +m[1] : 1; return n>=1&&n<=SETS.length ? n : 1; })();
+let slides, si = 0, phase = 0, timerId = null;
+const $ = id => document.getElementById(id);
+const cur = () => SETS[SI-1];
+function build(){ slides = [{k:"title"},{k:"rules"}, ...cur().qs.map((q,i)=>({k:"round",i})), {k:"result"}]; }
+function clearTimer(){ if (timerId){ clearInterval(timerId); timerId=null; } }
+function head(){ $("hdLeft").textContent = `活用バトル　${cur().key}　セット${cur().kind}`; }
+
+function pips(){
+  const s = slides[si];
+  $("pips").innerHTML = cur().qs.map((q,i)=>{
+    let c = "pip";
+    if (s.k==="result" || (s.k==="round" && i < s.i)) c += " done";
+    if (s.k==="round" && i===s.i) c += " now";
+    return `<span class="${c}" title="${i+1}回戦"></span>`;
+  }).join("");
+}
+
+function render(){
+  clearTimer();
+  const s = slides[si], st = $("stage"), S = cur();
+  st.classList.remove("answered");
+  $("bBack").disabled = si===0 && phase===0;
+  $("bNext").disabled = si===slides.length-1;
+  pips();
+  if (s.k==="title"){
+    const units = []; SETS.forEach((x,i)=>{ if (x.kind==="Ａ") units.push({unit:x.unit, a:i+1, b:i+2}); });
+    st.innerHTML = `<span class="tag">授業はじめの5分</span>
+      <h1 class="big-title">活用バトル 導入・まとめ</h1>
+      <p class="sub">5問　<span style="color:var(--tokiwa)">${S.unit}　セット${S.kind}（${S.when}）</span></p>
+      <div class="pick">${units.map(x=>`<div class="unit"><span>${x.unit}</span>
+        <button type="button" data-s="${x.a}" aria-pressed="${x.a===SI}" aria-label="${x.unit} セットＡ">Ａ</button>
+        <button type="button" class="b" data-s="${x.b}" aria-pressed="${x.b===SI}" aria-label="${x.unit} セットＢ">Ｂ</button></div>`).join("")}</div>
+      <p class="hint">Ａ＝接続・活用表・意味を学んだあと　／　Ｂ＝演習問題まで終えたあと</p>`;
+    st.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>setSet(+b.dataset.s));
+  } else if (s.k==="rules"){
+    st.innerHTML = `<h2 class="sub">ルールは4つだけ</h2>
+      <div class="rules">
+        <div class="rule"><b class="n">1</b><div><h3>まだ戦っていない人と組む</h3><p>10秒で相手を見つけ、「よろしく！」でグータッチ。</p></div></div>
+        <div class="rule"><b class="n">2</b><div><h3>「パン！」と手をたたいてから答える</h3><p>先にたたいた人に答える権利。まちがえたら相手に権利が移る。</p></div></div>
+        <div class="rule"><b class="n">3</b><div><h3>正解で1勝</h3><p>どちらも答えられない・同時なら、じゃんけんで決める。</p></div></div>
+        <div class="rule"><b class="n">4</b><div><h3>勝ち数は指で数える</h3><p>相手さがしのとき指を見せて、<strong>同じ勝ち数の人</strong>をさがそう。</p></div></div>
+      </div>`;
+  } else if (s.k==="round"){
+    const q = S.qs[s.i], last = s.i===S.qs.length-1;
+    const label = `<span class="tag ${S.kind==="Ｂ"?"b":""}">${s.i+1}回戦${last?"　最終戦":""}</span>`;
+    if (phase===0){
+      st.innerHTML = `${label}<div class="round-no">${s.i+1}回戦</div>
+        <div class="search"><div class="timer" id="tm">${SEARCH_SEC}</div>
+          <div style="text-align:left"><p class="sub">まだ戦っていない人をさがせ！</p>
+          <p class="hint" style="margin-top:.3em">勝ち数の指を見せて、<strong>同じ数の人</strong>と組もう</p></div></div>`;
+      let t = SEARCH_SEC;
+      timerId = setInterval(()=>{ t--; const el=$("tm"); if(!el) return clearTimer();
+        el.textContent = t>0 ? t : "組んだ？"; el.classList.toggle("hot", t<=3);
+        if (t<=0) clearTimer(); }, 1000);
+    } else if (phase===1){
+      let n = 3; st.innerHTML = `${label}<div class="count" id="ct">${n}</div>`;
+      timerId = setInterval(()=>{ n--; if (n<=0){ clearTimer(); phase=2; render(); return; }
+        const el=$("ct"); el.textContent=n; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; }, 800);
+    } else {
+      const qHtml = `<div class="q-main">${q.q}</div>${q.sub?`<p class="q-sub">${q.sub}</p>`:""}`;
+      if (phase===2){
+        st.innerHTML = `${label}${qHtml}<div class="bar"><i id="br"></i></div><p class="hint">パン！してから答えよう</p>`;
+        const br=$("br"); br.style.transition="none"; br.style.width="0";
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ br.style.transition="width 8s linear"; br.style.width="100%"; }));
+      } else {
+        st.classList.add("answered");
+        const long = q.a.replace(/<[^>]+>/g,"").length>10;
+        st.innerHTML = `${label}${qHtml}<div class="ans ${long?"long":""}">${q.a}</div>${q.w?`<div class="why">${q.w}</div>`:""}
+          <p class="hint">勝った人は指を1本ふやす</p>`;
+      }
+    }
+  } else {
+    st.innerHTML = `<h2 class="big-title">結果発表</h2>
+      <p class="sub">指で勝ち数を上げたまま、呼ばれたら起立！</p>
+      <div class="podium"><div><em>5</em>勝</div><div><em>4</em>勝</div><div><em>3</em>勝</div><div><em>2</em>勝</div></div>
+      <p class="hint">5問なので、最高は5勝</p>`;
+  }
+  const list = s.k==="round" ? NOTES.round : NOTES[s.k];
+  $("notes").innerHTML = `<h4>先生メモ</h4><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+
+function setSet(n){ SI = n; build(); head(); try { history.replaceState(null, "", "#s"+n); } catch(e) {} render(); }
+function next(){
+  const s = slides[si];
+  if (s.k==="round" && phase<3){ phase++; }
+  else if (si < slides.length-1){ si++; phase=0; }
+  render();
+}
+function back(){
+  const s = slides[si];
+  if (s.k==="round" && phase>0){ phase = phase===3 ? 2 : 0; }
+  else if (si>0){ si--; phase = slides[si].k==="round" ? 3 : 0; }
+  render();
+}
+$("bNext").onclick = next; $("bBack").onclick = back;
+$("bNotes").onclick = ()=>{ $("notes").hidden = !$("notes").hidden; };
+document.addEventListener("keydown", e=>{
+  if ((e.key===" "&&e.target.tagName!=="BUTTON")||e.key==="ArrowRight"){ e.preventDefault(); next(); }
+  else if (e.key==="ArrowLeft"){ back(); }
+  else if (e.key==="n"||e.key==="N"){ $("notes").hidden = !$("notes").hidden; }
+});
+build(); head(); render();
+</script>

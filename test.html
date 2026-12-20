@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5問テスト</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* 5問テスト。黒板に書くための手元用（スマホ）と、スクリーンに映す用（大きい画面）を1枚で兼ねる */
+:root{
+  --paper:#f3f1e8; --card:#ffffff; --ink:#1d2a24; --muted:#4f5f56; --line:#cfd6cc; --tokiwa:#1f6f50; --kin:#8a5f0c; --kin-soft:#f6ecd6;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --f-kobun:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root{--paper:#141a17;--card:#1c2420;--ink:#e6ece8;--muted:#b3c0b8;--line:#3a4841;--tokiwa:#6fc39c;--kin:#e2b14e;--kin-soft:#3a3020;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
+.wrap{max-width:1200px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 16px;border-radius:10px;border:2px solid var(--tokiwa);background:var(--card);color:var(--tokiwa);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button.main{background:var(--tokiwa);color:#fff}
+@media (prefers-color-scheme: dark){button.main{color:#0f1512}}
+button:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+select{font:inherit;font-size:16px;font-weight:700;min-height:48px;border:2px solid var(--tokiwa);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink);max-width:100%;min-width:0;flex:1 1 220px}
+h1{margin:0;font-size:clamp(20px,3.2vw,40px);font-weight:900;line-height:1.35}
+h1 small{font-size:max(14px,.6em);font-weight:700;color:var(--muted);display:block}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px)}
+li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.6vw,20px) clamp(12px,2vw,24px)}
+.no{font-weight:900;color:var(--tokiwa);font-size:clamp(18px,2.6vw,36px);line-height:1.5}
+.q{font-family:var(--f-kobun);font-weight:800;font-size:clamp(18px,2.6vw,36px);line-height:1.5}
+.u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em}
+.a{grid-column:2;font-weight:900;font-size:clamp(17px,2.4vw,34px);line-height:1.5;color:var(--kin);background:var(--kin-soft);border-radius:8px;padding:2px 10px;justify-self:start}
+.a::before{content:"答え　";font-size:max(14px,.7em);font-weight:700}
+.show{grid-column:2;justify-self:start;min-height:44px;font-size:15px;border-width:1px}
+.note{font-size:14px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="btn" href="index.html">棚にもどる</a>
+    <select id="sel" aria-label="セットを選ぶ"></select>
+  </div>
+  <h1 id="ttl"></h1>
+  <div class="bar">
+    <button type="button" class="main" id="bAll">答えをすべて見せる</button>
+    <button type="button" id="bHide">答えをかくす</button>
+  </div>
+  <ol id="qs"></ol>
+  <p class="note">黒板に問題を書き、生徒はノートに短く答えます。問題ごとの「答えを見る」で1問ずつ確かめられます。</p>
+</div>
+<script>
+const SETS = [{"unit": "第一回　打消「ず」", "key": "ず", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "test": [["「ず」の活用（未然形から順に）", "（ず）・ず・ず・ぬ・ね・○"], ["「ず」の接続", "未然形"], ["「ず」の意味と訳し方", "打消「〜ない」"], ["「書く」＋「ず」＝？", "書かず"], ["「ず」の已然形", "ね"]]}, {"unit": "第一回　打消「ず」", "key": "ず", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「ず」の活用（未然形から順に）", "（ず）・ず・ず・ぬ・ね・○"], ["「取るもの手につか[ず]、」　傍線部の活用形", "連用形"], ["「名乗ら（　　）とも」に「ず」を適当な形で", "ず（終止形。「とも」は終止形につく）"], ["「さやかに見え（　　）ども」に「ず」を適当な形で", "ね（已然形）"], ["「おぼえ[ず]。」　すぐ上の動詞の基本形", "おぼゆ"]]}, {"unit": "第二回　過去「き」「けり」", "key": "き・けり", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "test": [["「き」の活用（未然形から順に）", "（せ）・○・き・し・しか・○"], ["「けり」の活用（未然形から順に）", "（けら）・○・けり・ける・けれ・○"], ["「き」「けり」の接続", "連用形"], ["自分が直接経験した過去を表すのは「き」「けり」のどちら？", "き"], ["和歌や会話文の「けり」の意味", "詠嘆"]]}, {"unit": "第二回　過去「き」「けり」", "key": "き・けり", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「き」の活用（未然形から順に）", "（せ）・○・き・し・しか・○"], ["「さぬきのみやつことなむいひ（　　）。」に「けり」を適当な形で", "ける（「なむ」の結びで連体形）"], ["「山へ登り[し]は、」　傍線部の基本形と活用形", "き・連体形"], ["「夢と知り[せ]ば」　傍線部の基本形と活用形", "き・未然形"], ["地の文「ただ一人、徒歩より詣で[けり]。」　傍線部の意味", "過去"]]}, {"unit": "第三回　完了「つ」「ぬ」「たり」「り」", "key": "つ・ぬ・たり・り", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "test": [["「つ」の活用（未然形から順に）", "て・て・つ・つる・つれ・てよ"], ["「ぬ」の活用（未然形から順に）", "な・に・ぬ・ぬる・ぬれ・ね"], ["「たり」「り」の活用の型", "ラ変型"], ["「り」の接続", "サ変の未然形・四段の已然形"], ["完了の訳し方", "〜た・〜てしまった"]]}, {"unit": "第三回　完了「つ」「ぬ」「たり」「り」", "key": "つ・ぬ・たり・り", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「年ごろ思ひ[つる]こと、」　傍線部の基本形と活用形", "つ・連体形"], ["「果たしはべり[ぬ]。」　傍線部の基本形と活用形", "ぬ・終止形"], ["「目に見え[ぬ]鬼神」　傍線部は何の助動詞の何形？", "打消「ず」の連体形"], ["「天人のよそほひし（　　）女」に「たり」か「り」を適当な形で", "たる"], ["「城春にして草青み[たり]。」　傍線部の意味", "存続"]]}, {"unit": "第四回　推量「む」", "key": "む", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "test": [["「む」の接続", "未然形"], ["「む」の活用（未然形から順に）", "○・○・む・む・め・○"], ["意志の訳し方", "〜よう・〜つもりだ"], ["推量の訳し方", "〜だろう"], ["文の途中にあって、下に体言が続く「む」の意味", "婉曲（〜ような）"]]}, {"unit": "第四回　推量「む」", "key": "む", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「む」の活用（未然形から順に）", "○・○・む・む・め・○"], ["「言ひ継ぎ[行か]む」　傍線部の活用形", "未然形"], ["「これやわが求むる山なら[む]と思ひて」　傍線部の意味", "推量"], ["「助け参らせ[ん]とは存じ候へども、」　傍線部の意味", "意志"], ["「後の御孝養をこそ仕り候は（　　）。」に「む」を適当な形で", "め（「こそ」の結びで已然形）"]]}, {"unit": "第五回　「る・らる」「す・さす」", "key": "る・らる・す・さす", "kind": "Ａ", "when": "接続・活用表・意味を学んだあと", "test": [["「る」の活用（未然形から順に）", "れ・れ・る・るる・るれ・れよ"], ["「す」の活用（未然形から順に）", "せ・せ・す・する・すれ・せよ"], ["「る」「らる」の意味を四つ", "受身・自発・可能・尊敬"], ["「ほむ」につくのは「る」と「らる」のどちら？", "らる（ほめらる）"], ["使役の訳し方", "〜させる"]]}, {"unit": "第五回　「る・らる」「す・さす」", "key": "る・らる・す・さす", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「春風に一もみ二もみもま[れ]て、」　傍線部の意味", "受身"], ["同じ「もま[れ]て」　傍線部の基本形と活用形", "る・連用形"], ["「揺ら（　　）ければ、」に「る」か「らる」を適当な形で", "れ"], ["「名を、秋田をよびて、つけ[さす]。」　傍線部の意味", "使役"], ["「返さ[せ]たまへ。」　傍線部の意味", "尊敬"]]}, {"unit": "第六回　「ず」の補助活用", "key": "ずの補助活用", "kind": "Ａ", "when": "活用表と使い方を学んだあと", "test": [["「ず」の補助活用（未然形から順に）", "ざら・ざり・○・ざる・ざれ・ざれ"], ["「ず」の本活用（未然形から順に）", "（ず）・ず・ず・ぬ・ね・○"], ["補助活用は「ず」＋何が縮まった形？", "あり"], ["下に助動詞が続くときに使うのは、本活用と補助活用のどちら？", "補助活用"], ["「ざり」は何形？", "連用形"]]}, {"unit": "第六回　「ず」の補助活用", "key": "ずの補助活用", "kind": "Ｂ", "when": "演習問題まで終えたあと", "test": [["「ず」の補助活用（未然形から順に）", "ざら・ざり・○・ざる・ざれ・ざれ"], ["「いづれか歌をよま[ざり]ける。」　傍線部の活用形", "連用形"], ["同じ文で、「ざり」のすぐ下の助動詞の基本形", "けり"], ["「待ちて寝[ざら]むも」　傍線部の活用形", "未然形"], ["「歌をよま（　　）けり。」に「ず」を適当な形で", "ざり"]]}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const u = s => esc(s).replace(/\[(.+?)\]/g, '<span class="u">$1</span>');
+let si = (()=>{ const m = location.hash.match(/^#s(\d+)$/); const n = m ? +m[1] : 1; return n>=1&&n<=SETS.length ? n-1 : 0; })();
+let open = new Set();
+$("sel").innerHTML = SETS.map((s,i)=>`<option value="${i}">${esc(s.unit)}　セット${esc(s.kind)}</option>`).join("");
+function render(){
+  const s = SETS[si];
+  $("sel").value = si;
+  document.title = `5問テスト ${s.key} セット${s.kind}`;
+  $("ttl").innerHTML = `<small>5問テスト　${esc(s.when)}</small>${esc(s.unit)}　セット${esc(s.kind)}`;
+  $("qs").innerHTML = s.test.map((x,i)=>`<li><span class="no">${i+1}</span><span class="q">${u(x[0])}</span>${
+    open.has(i) ? `<span class="a">${u(x[1])}</span>` : `<button type="button" class="show" data-i="${i}">答えを見る</button>`}</li>`).join("");
+  $("qs").querySelectorAll("button.show").forEach(b=>b.onclick=()=>{ open.add(+b.dataset.i); render(); });
+}
+$("sel").onchange = e => { si = +e.target.value; open = new Set(); history.replaceState(null,"","#s"+(si+1)); render(); };
+$("bAll").onclick = () => { open = new Set(SETS[si].test.map((x,i)=>i)); render(); };
+$("bHide").onclick = () => { open = new Set(); render(); };
+render();
+</script>
+</body>
+</html>

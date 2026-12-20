@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>確認用紙</title>
+<style>
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#000;font-family:"BIZ UDPMincho","BIZ UDMincho","BIZ UDP明朝 Medium","BIZ UDMincho Medium","Hiragino Mincho ProN",serif}
+.page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}
+.half{position:absolute;left:0;width:210mm;height:148.5mm;padding:11mm 13mm 11mm 13mm}
+.half.q{top:0}.half.key{top:148.5mm}
+.fold{position:absolute;left:0;top:148.5mm;width:210mm;border-top:0.3mm dashed #000}
+.foldt{position:absolute;right:13mm;top:149.3mm;font:8pt "BIZ UDGothic",sans-serif;color:#000}
+.v{writing-mode:vertical-rl;width:184mm;height:126.5mm;font-size:12.5pt;line-height:1.75}
+.ttl{font-family:"BIZ UDGothic","Hiragino Sans",sans-serif;margin-left:2mm;display:flex;justify-content:space-between;border-left:0.6mm solid #000;padding-left:2mm}
+.tk{font-size:16pt;font-weight:700}.ts{font-size:10.5pt}
+.name{font:10.5pt/1 "BIZ UDGothic",sans-serif;margin-left:3mm;display:flex;align-items:center;block-size:13mm}
+.nl{flex:1;align-self:stretch;border-left:0.3mm solid #000;margin:0 3mm 0 2mm}
+.pt{font-weight:400;font-size:9.5pt;margin-top:0.6em}
+.h{font-family:"BIZ UDGothic","Hiragino Sans",sans-serif;font-weight:700;font-size:11.5pt;margin-right:3.5mm}
+.p{padding-top:1em}
+.a{padding-top:3em;font-size:11.5pt}
+.n{padding-top:1em;font:10pt/1.6 "BIZ UDGothic",sans-serif}
+.u{border-right:0.35mm solid #000;padding-right:0.08em}
+.bl{display:inline-block;text-align:center}
+.ans{font-family:"BIZ UDGothic","Hiragino Sans",sans-serif;font-weight:700}
+table{border-collapse:collapse;margin:0 2.5mm;table-layout:fixed;block-size:auto}
+td{border:0.3mm solid #000;text-align:center;white-space:nowrap;inline-size:15.5mm;block-size:9.5mm;padding:0;font-size:12pt}
+tr.g td{font:9.5pt "BIZ UDGothic",sans-serif;background:#e6e6e6;block-size:6.5mm}
+td.k{font-family:"BIZ UDGothic",sans-serif;font-weight:700}
+
+/* ここから下は画面用。印刷のときは、選んだ1枚だけをA4でそのまま出す */
+.ui{font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;font-size:16px;line-height:1.7;color:#1d2a24;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:820px;margin:0 auto}
+.ui .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ui button,.ui .btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 16px;border-radius:10px;border:2px solid #1f6f50;background:#fff;color:#1f6f50;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.ui button.main{background:#1f6f50;color:#fff}
+.ui select{font:inherit;font-size:16px;font-weight:700;min-height:48px;border:2px solid #1f6f50;border-radius:10px;padding:0 10px;background:#fff;color:#1d2a24;max-width:100%;min-width:0;flex:1 1 220px}
+.ui p{margin:0;font-size:14px;color:#4f5f56}
+.ui button:focus-visible,.ui .btn:focus-visible,.ui select:focus-visible{outline:3px solid #8a5f0c;outline-offset:2px}
+@media screen{
+  body{background:#f3f1e8}
+  .stage{overflow:hidden;margin:0 auto 32px}
+  .page{background:#fff;transform-origin:0 0;box-shadow:0 0 0 1px #cfd6cc}
+  .page[hidden]{display:none}
+}
+@media print{
+  .ui{display:none}
+  .stage{width:auto!important;height:auto!important}
+  .page{transform:none!important}
+  .page[hidden]{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ui">
+  <div class="bar">
+    <a class="btn" href="index.html">棚にもどる</a>
+    <select id="sel" aria-label="セットを選ぶ"></select>
+  </div>
+  <div class="bar">
+    <button type="button" class="main" id="bPrint">この1枚を印刷する</button>
+    <a class="btn" href="kakunin-yoshi.pdf">全12枚のPDF</a>
+  </div>
+  <p>A4たて1枚。上が問題、下が模範解答です。まん中で折り、答えを裏にして配ります。印刷の設定は「余白なし・倍率100％」にしてください。</p>
+</div>
+<div class="stage" id="stage">
+__PAGES__
+</div>
+<script>
+const NAMES = __NAMES__;
+const $ = id => document.getElementById(id);
+const pages = [...document.querySelectorAll(".page")];
+let si = (()=>{ const m = location.hash.match(/^#s(\d+)$/); const n = m ? +m[1] : 1; return n>=1&&n<=pages.length ? n-1 : 0; })();
+$("sel").innerHTML = NAMES.map((n,i)=>{ const o = document.createElement("option"); o.value = i; o.textContent = n; return o.outerHTML; }).join("");
+function fit(){
+  const p = pages[si], w = p.offsetWidth, h = p.offsetHeight;
+  const k = Math.min(1, (document.documentElement.clientWidth - 32) / w);
+  p.style.transform = `scale(${k})`;
+  $("stage").style.width = (w*k)+"px"; $("stage").style.height = (h*k)+"px";
+}
+function render(){
+  pages.forEach((p,i)=>{ p.hidden = i!==si; });
+  $("sel").value = si; document.title = "確認用紙 " + NAMES[si];
+  fit();
+}
+$("sel").onchange = e => { si = +e.target.value; history.replaceState(null,"","#s"+(si+1)); render(); };
+$("bPrint").onclick = () => window.print();
+window.addEventListener("resize", fit);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活用バトル</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* 活用バトルの各セットを並べた棚。上に選び方、下にセットのカード。スライドと同じ和紙＋常磐色 */
+:root{
+  --paper:#f3f1e8; --card:#ffffff; --ink:#1d2a24; --muted:#5b6b62; --line:#d7dccf;
+  --tokiwa:#1f6f50; --tokiwa-soft:#e2efe7; --kin:#b7821b; --kin-soft:#f6ecd6; --ai:#2f5d8a; --ai-soft:#e3ecf5; --shu:#c2412d;
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --f-kobun:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a17; --card:#1c2420; --ink:#e6ece8; --muted:#a3b1a9; --line:#33403a;
+  --tokiwa:#6fc39c; --tokiwa-soft:#1f3329; --kin:#e2b14e; --kin-soft:#3a3020; --ai:#8db8e3; --ai-soft:#1e2a38; --shu:#f08a74; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a17; --card:#1c2420; --ink:#e6ece8; --muted:#a3b1a9; --line:#33403a;
+  --tokiwa:#6fc39c; --tokiwa-soft:#1f3329; --kin:#e2b14e; --kin-soft:#3a3020; --ai:#8db8e3; --ai-soft:#1e2a38; --shu:#f08a74; color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-family:var(--f-display);font-weight:400;color:var(--tokiwa);font-size:clamp(36px,8vw,60px);line-height:1.1;letter-spacing:.04em}
+.lead{margin:6px 0 0;color:var(--muted);font-weight:700}
+h2{margin:0 0 10px;font-size:20px;font-weight:900}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--tokiwa)}
+.box ul,.box ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:2px}
+kbd{font-family:inherit;font-size:14px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--paper)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--tokiwa);border-color:var(--tokiwa);color:#fff}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.set header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.set h3{margin:0;font-family:var(--f-kobun);font-weight:800;font-size:22px;line-height:1.35}
+.badge{flex:none;font-size:14px;font-weight:900;border-radius:999px;padding:2px 12px;background:var(--tokiwa-soft);color:var(--tokiwa);white-space:nowrap}
+.badge.matome{background:var(--kin-soft);color:var(--kin)}
+.badge.jodo{background:var(--ai-soft);color:var(--ai)}
+.scope{margin:0;font-size:15px;color:var(--muted)}
+.rounds{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:3px 10px;font-size:15px}
+.rounds dt{font-weight:900;color:var(--tokiwa)}
+.rounds dd{margin:0}
+.rounds .boss{color:var(--kin)}
+.ex{font-family:var(--f-kobun);font-weight:700}
+.open{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--tokiwa);color:#fff;font-weight:900;text-decoration:none;font-size:17px}
+.open:focus-visible,.filters button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+.memo label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.memo textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink);resize:vertical}
+.related{display:flex;flex-direction:column;gap:8px}
+.related a{color:var(--tokiwa);font-weight:700;display:flex;align-items:center;min-height:44px}
+.note{font-size:14px;color:var(--muted);margin:0}
+.ask{display:block;background:var(--paper);border-left:3px solid var(--tokiwa);padding:2px 10px;margin-top:4px;font-size:15px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>活用バトル</h1>
+    <p class="lead"><a href="index.html" style="color:var(--tokiwa);display:inline-flex;align-items:center;min-height:44px">授業の小道具棚にもどる</a><br>中3古典 授業はじめの5〜7分。立ち歩いて、毎回ちがう相手と早押しで対戦するスライドの一覧。</p>
+  </header>
+
+  <section aria-labelledby="h-guide">
+    <h2 id="h-guide">使い方</h2>
+    <div class="guide">
+      <div class="box">
+        <h3>どれを使うか</h3>
+        <ul>
+          <li>下二段をまだ習っていない → <b>動詞編</b>（変格も出る）</li>
+          <li>動詞をひととおり習った → <b>動詞まとめ</b>（正格が中心・下二段あり）</li>
+          <li>動詞の最後の総復習（変格もふくむ） → <b>動詞総復習</b></li>
+          <li>助動詞に入った → <b>助動詞編</b>（開いたら最初の画面で、そのクラスの「前回の回」を選ぶ。回の区切りは作成校の学習冊子に合わせてある）</li>
+          <li>同じ学年の別クラス・2回目 → 同じ種類の<b>別のセット</b></li>
+          <li>同じセットでも、各回の「別のお題」で問題を引き直せる</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>授業での流れ（約7分）</h3>
+        <ol>
+          <li>全員起立 → ルール4つ → 例題（先生と代表の生徒で実演）</li>
+          <li>6回戦：相手さがし10秒 → 3・2・1 → お題 → 答え</li>
+          <li>結果発表：勝ち数の指を上げて起立</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>操作</h3>
+        <ul>
+          <li><kbd>スペース</kbd>・<kbd>→</kbd> すすむ、<kbd>←</kbd> もどる</li>
+          <li><kbd>R</kbd> 別のお題、<kbd>N</kbd> 先生メモ</li>
+          <li>ボタンは画面の上にある（生徒が立っても隠れない）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sets">
+    <h2 id="h-sets">セット</h2>
+    <div class="filters" role="group" aria-label="種類でしぼる">
+      <button type="button" data-f="all" aria-pressed="true">すべて</button>
+      <button type="button" data-f="hen" aria-pressed="false">動詞編</button>
+      <button type="button" data-f="matome" aria-pressed="false">動詞まとめ</button>
+      <button type="button" data-f="jodo" aria-pressed="false">助動詞編</button>
+    </div>
+    <div class="sets" id="sets"></div>
+    <p class="note">「使ったクラス・日」のメモは、このブラウザにだけ残ります（ほかの端末には出ません）。</p>
+  </section>
+
+  <section aria-labelledby="h-more">
+    <h2 id="h-more">関連</h2>
+    <div class="guide">
+      <div class="box related">
+        <h3>関連</h3>
+        <a href="https://upopotennis-gif.github.io/kobun-dojo/mahoshiba.html">まほしば早押し（古文道場・生徒のスマホ用）</a>
+        <a href="https://upopotennis-gif.github.io/kobun-dojo/">古文文法道場</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SETS = [
+  {id:"hen1", kind:"hen", title:"動詞編 第1セット", url:"hen1.html", made:"2026-10-16",
+   scope:"下二段をのぞく動詞（四段・上一段・上二段・下一段・カ変・サ変・ナ変・ラ変）",
+   rounds:[["例題","何行・何活用？　<span class=ex>過ぐ</span>"],["1回戦","何行・何活用？（一段・変格）"],["2回戦","何行・何活用？（四段・上二段）"],["3回戦","指定の活用形を言え"],["4回戦","傍線部の活用形（竹取・徒然草・平家）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に（2勝ぶん）"]]},
+  {id:"hen2", kind:"hen", title:"動詞編 第2セット", url:"hen2.html", made:"2026-10-19",
+   scope:"第1セットと同じ範囲で、語と本文をすべて入れ替えた別クラス用",
+   rounds:[["例題","何行・何活用？　<span class=ex>恨む</span>"],["1回戦","何行・何活用？（一段・変格）"],["2回戦","何行・何活用？（四段・上二段）"],["3回戦","指定の活用形を言え"],["4回戦","傍線部の活用形（竹取・徒然草・平家）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に（2勝ぶん）"]]},
+  {id:"matome1", kind:"matome", title:"動詞まとめ", url:"matome1.html", made:"2026-10-22",
+   scope:"動詞の総まとめ。正格活用が中心で下二段も出る（変格は出ない）",
+   rounds:[["例題","何行・何活用？　<span class=ex>受く</span>"],["1回戦","何行・何活用？（四段・上二段・下二段）"],["2回戦","何行・何活用？（得・植う・越ゆなど行をまちがえやすい語）"],["3回戦","指定の活用形を言え"],["4回戦","傍線部の活用形（徒然草・方丈記・おくのほそ道 ほか）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に（2勝ぶん）"]]},
+  {id:"matome2", kind:"matome", title:"動詞まとめ 第2セット", url:"matome2.html", made:"2026-10-26",
+   scope:"動詞まとめと同じ範囲で、語と本文をすべて入れ替えた別セット",
+   rounds:[["例題","何行・何活用？　<span class=ex>告ぐ</span>"],["1回戦","何行・何活用？（四段・上二段・下二段）"],["2回戦","何行・何活用？（心得・飢う・見ゆなど行をまちがえやすい語）"],["3回戦","指定の活用形を言え"],["4回戦","傍線部の活用形（竹取・徒然草・枕草子・方丈記・平家）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に（2勝ぶん）"]]},
+  {id:"soufuku1", kind:"matome", title:"動詞総復習", url:"soufuku1.html", made:"2026-11-02",
+   scope:"動詞の総復習。変格もふくむ九つの活用すべて",
+   rounds:[["例題","何行・何活用？　<span class=ex>死ぬ</span>"],["1回戦","何行・何活用？（九つの活用すべて）"],["2回戦","何行・何活用？（居り・居る・得・経・寝・植う・老ゆなど見分けにくい語）"],["3回戦","指定の活用形を言え（変格が中心）"],["4回戦","傍線部の活用形（竹取・おくのほそ道・方丈記・平家・枕草子）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に・変格を4種類言え（2勝ぶん）"]]},
+  {id:"soufuku2", kind:"matome", title:"動詞総復習 第2セット", url:"soufuku2.html", made:"2026-11-06",
+   scope:"動詞総復習と同じ範囲（変格もふくむ九つの活用すべて）で、語と本文を入れ替えた別セット",
+   rounds:[["例題","何行・何活用？　<span class=ex>恋ふ</span>"],["1回戦","何行・何活用？（九つの活用すべて）"],["2回戦","何行・何活用？（心得・飢う・見ゆ・鋳る・混ず・飽く・足るなど見分けにくい語）"],["3回戦","指定の活用形を言え（変格が中心）"],["4回戦","傍線部の活用形（竹取・徒然草・方丈記・おくのほそ道・枕草子・平家）"],["5回戦","仲間はずれはどれ？"],["ボス","正しい形に・ラ変を4つ言えなど（2勝ぶん）"]]},
+  {id:"jodo1", kind:"jodo", title:"助動詞編", url:"jodo1.html", made:"2026-10-27",
+   scope:"開いたら「前回が第一回〜第六回」から選ぶ。1つで6回分。前回が第一回なら6問すべて「ず」。第二回以降は1〜3回戦が復習、4〜6回戦が前回の授業。例題なし",
+   rounds:[["1回戦","復習：何行・何活用？（九つの活用すべて）"],["2回戦","復習：指定の活用形を言え（動詞）"],["3回戦","復習：これまでの助動詞"],["4回戦","前回：つなげて言え（例　書く＋ず → 書かず）"],["5回戦","前回：助動詞を活用させよ・傍線部の活用形"],["ボス","前回：意味・見分け方・まとめ（2勝ぶん）"],["第一回","前回が第一回なら6問すべて「ず」：活用／＋ず（四段・二段）／＋ず（変格・一段）／例文の動詞は何行何活用／文の中で活用／ボス"]]},
+];
+const KIND = {hen:"動詞編", matome:"動詞まとめ", jodo:"助動詞編"};
+const key = id => "katsuyoIchiran.memo." + id;
+function getMemo(id){ try{ return localStorage.getItem(key(id)) || ""; }catch(e){ return ""; } }
+function setMemo(id,v){ try{ localStorage.setItem(key(id), v); }catch(e){} }
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(f){
+  document.getElementById("sets").innerHTML = SETS.filter(s => f==="all" || s.kind===f).map(s => `
+    <article class="set">
+      <header><h3>${s.title}</h3><span class="badge ${s.kind}">${KIND[s.kind]}</span></header>
+      <p class="scope">${s.scope}（${s.made.replace(/^2026-0?/,"").replace("-","/")} 作成）</p>
+      <dl class="rounds">${s.rounds.map(([a,b]) => `<dt class="${a==="ボス"?"boss":""}">${a}</dt><dd>${b}</dd>`).join("")}</dl>
+      <a class="open" href="${s.url}">このセットを開く</a>
+      <div class="memo"><label for="m-${s.id}">使ったクラス・日</label>
+        <textarea id="m-${s.id}" data-id="${s.id}" placeholder="例）3-1 10/22">${esc(getMemo(s.id))}</textarea></div>
+    </article>`).join("");
+  document.querySelectorAll(".memo textarea").forEach(t => t.addEventListener("input", () => setMemo(t.dataset.id, t.value)));
+}
+document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  render(b.dataset.f);
+});
+render("all");
+</script>
